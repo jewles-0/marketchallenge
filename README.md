@@ -522,3 +522,103 @@ Remove the scheduler:
 ```
 
 The machine must be awake and have network access at 9:00 AM or 6:00 PM. launchd will run the job again when loading it; for a missed schedule, macOS may not replay it. If the Mac is asleep at both times, run the manual command or turn on `Power Nap`/network wakeup according to your Mac settings.
+
+## Choosing daily and weekly contract candidates
+
+A stable date is not necessarily a date with the lowest count. It is a date whose outcome is least sensitive to holidays, unusual weekday effects, travel shocks, and revision uncertainty.
+
+### Stability screening
+
+Run:
+
+```bash
+python candidate_screen.py --start 2026-12-07 --end 2026-12-21
+```
+
+This writes:
+
+- `daily_candidates.csv`: forecast, historical day-of-week volatility, holiday proximity, and a stability score for each December 7–21 date;
+- `weekly_candidates.csv`: analogous complete-week forecasts and stability scores.
+
+A higher stability score means the date or week has fewer identified disruption risks. The score is a screening tool, not a probability. A high score cannot replace market validation, and a date near Christmas is not necessarily safe merely because the historical pattern is predictable.
+
+Screen candidates using several independent rules:
+
+1. Exclude full or partial holiday weeks unless the team has a defensible holiday-specific forecast.
+2. Prefer dates at least 7–14 days away from a major holiday or major travel weekend.
+3. Compare actual forecasts with the median and median absolute deviation of the same weekday since 2023.
+4. Check at least three prior years on the same weekday and season.
+5. Inspect final threshold widths: a threshold far from the forecast generally has little model sensitivity and may offer little useful edge.
+6. Reject a candidate if live market odds do not disagree meaningfully with the model or if the exact resolution period is uncertain.
+
+### Live market context
+
+The prediction-market price is a reference probability. The purpose of live-market collection is to find a discrepancy the team can explain with new, public, and model-relevant evidence.
+
+Before placing or skipping a contract, record:
+
+- timestamp in Eastern Time;
+- Kalshi ticker and exact contract link;
+- exact resolution question;
+- target date or settlement week;
+- YES and NO prices;
+- screenshot path or filename;
+- point forecast;
+- model probability;
+- edge in percentage points;
+- stake and expected profit;
+- one-sentence reason for the disagreement; and
+- known risks or contrary evidence.
+
+Create or update the local observation log:
+
+```bash
+python market_context.py --add \
+  --contract-type KXTSAD \
+  --ticker EXAMPLE-TICKER \
+  --link "https://kalshi.com/markets/..." \
+  --resolution "Example exact resolution question" \
+  --target-date 2026-12-09 \
+  --side YES \
+  --yes-cents 55 \
+  --no-cents 45 \
+  --model-probability-yes 0.62 \
+  --stake 100 \
+  --screenshot "screenshots/2026-12-09-entry.png" \
+  --notes "Public TSA history and weekday analogue support this estimate"
+
+python market_context.py
+```
+
+The market log is intentionally ignored by Git because screenshots and personal bet records should not be committed automatically.
+
+### Live-market review process
+
+Repeat the review every business day during the betting window:
+
+1. Refresh TSA data with `python scrape_tsa.py` or the scheduled update.
+2. Re-run `candidate_screen.py` to update date and week rankings.
+3. Re-run `backtest_tsa.py` and `forecast_tsa.py` for the newest complete observations.
+4. Select candidate contracts and write down the exact settlement rules.
+5. Capture the live YES and NO prices and a timestamped screenshot.
+6. Convert the forecast distribution into $P(YES)$ and $P(NO)$ for that exact resolution rule.
+7. Compare the model probability with the effective market price.
+8. Check recent TSA revisions and any TSA publication delay.
+9. Add all positive, negative, and skipped observations to `market_context.csv`.
+10. Stake only if the team has an explainable edge, enough uncertainty coverage, and a pre-registered edge threshold.
+
+Do not reinterpret the model after seeing a market price. Decide the model probability first, freeze it, then calculate the market gap. This prevents hindsight and “story after the fact” evidence.
+
+### Pre-registered decision guardrails
+
+Before live betting begins, set and record:
+
+- minimum absolute probability-market gap;
+- minimum historical sample size for a threshold probability;
+- maximum stake per contract;
+- maximum total cash committed;
+- whether 2026 revisions are considered in calibration;
+- whether holiday-adjacent contracts are automatically excluded;
+- a rule for withholding a stake when interval width is unusually large.
+
+A small gap may be due to model noise rather than a real edge. Cash or a $0 stake is valid and may be the correct result for weak evidence.

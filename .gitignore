@@ -13,3 +13,7 @@ threshold_probabilities.csv
 future_forecast.csv
 logs/
 update_log.csv
+market_context.csv
+daily_candidates.csv
+weekly_candidates.csv
+bet_log.csv
