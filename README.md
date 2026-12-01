@@ -482,3 +482,43 @@ Using complete weeks and an expanding training history with no target-week or fu
 In this initial validation, the 6-week growth model has the lowest RMSE. Its 80% and 95% rolling residual intervals cover 79.6% and 94.7% of held-out outcomes respectively. These statistics are a development result, not a proof of future calibration.
 
 The result is sensitive to the start date, revision availability, holiday shocks, and threshold definitions. Before market use, recalculate the comparison after every TSA revision and perform a pre-registered holdout comparison on the most recent complete weeks.
+
+## Automatic scheduled updates
+
+On macOS, `run_update_cycle.py` refreshes TSA data, reruns the walk-forward comparison, and regenerates forecasts at 9:00 AM and 6:00 PM New York time. The scheduled job also runs once immediately after installation. It stops performing updates after **2026-12-22**, while remaining harmless if launchd invokes it later.
+
+Install and start the scheduler:
+
+```bash
+cd /Users/juliana/marketchallenge
+chmod +x install_scheduler.sh uninstall_scheduler.sh run_update_cycle.py
+./install_scheduler.sh
+```
+
+The installer creates `~/Library/LaunchAgents/com.juliana.marketchallenge.tsa.plist`. It uses the project `.venv`, with no shell activation required.
+
+To run the complete refresh manually:
+
+```bash
+.venv/bin/python run_update_cycle.py
+```
+
+Audit and diagnostic files:
+
+- `update_log.csv`: timestamped success, skip, or error entries
+- `logs/scheduler.out.log`: standard output from scheduled runs
+- `logs/scheduler.err.log`: errors and network/parser failures
+
+Check the scheduler:
+
+```bash
+launchctl print gui/$(id -u)/com.juliana.marketchallenge.tsa
+```
+
+Remove the scheduler:
+
+```bash
+./uninstall_scheduler.sh
+```
+
+The machine must be awake and have network access at 9:00 AM or 6:00 PM. launchd will run the job again when loading it; for a missed schedule, macOS may not replay it. If the Mac is asleep at both times, run the manual command or turn on `Power Nap`/network wakeup according to your Mac settings.

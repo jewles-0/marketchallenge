@@ -11,3 +11,5 @@ backtest_results.csv
 model_comparison.csv
 threshold_probabilities.csv
 future_forecast.csv
+logs/
+update_log.csv
