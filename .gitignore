@@ -7,3 +7,7 @@ __pycache__/
 .DS_Store
 tsa_daily.csv
 tsa_weekly.csv
+backtest_results.csv
+model_comparison.csv
+threshold_probabilities.csv
+future_forecast.csv

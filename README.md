@@ -381,6 +381,25 @@ Stake sizing should be conservative and tied to a validated edge. A reasonable s
 
 The exact stake formula and threshold should be fixed before observing target outcomes. Kelly-style sizing may be tested, but fractional or capped versions are safer than full Kelly with five small-sample binary bets.
 
+## Market decision tool
+
+Use `market_decision.py` to convert a model probability and live contract price into contract count and expected profit:
+
+```bash
+python market_decision.py --side YES --probability 0.70 --entry-cents 40 --stake 100
+python market_decision.py --side NO --probability 0.70 --entry-cents 40 --stake 100
+```
+
+For YES contracts, `entry-cents` is the YES price and the model probability is the probability that YES settles at 1. For NO contracts, the tool converts the entry cents into the NO price `1-entry-cents/100` and uses `1-model_probability` as the probability that NO wins.
+
+The tool reports the probability-minus-effective-price edge and:
+
+$$
+E[\text{profit}] = s\left(\frac{q}{p}-1\right)
+$$
+
+It is a decision record aid, not an instruction to bet. Small probability gaps, high uncertainty, low validation coverage, or weak model-market disagreement should be retained as cash rather than forced into a position.
+
 ## Reproducibility requirements
 
 The final repository should support:
@@ -418,3 +437,48 @@ Before using a probability for a market decision, verify:
 - that the market-price and model-probability directions are compared correctly;
 - that stake sizing and bankroll constraints are applied consistently; and
 - that realized outcomes are reconciled to the final revised TSA data.
+
+## Implemented validation workflow
+
+The repository now includes leakage-safe walk-forward evaluation and future forecast generation:
+
+```bash
+python backtest_tsa.py \
+  --start-year 2024 \
+  --threshold 2400000 \
+  --threshold 2500000 \
+  --threshold 2600000
+
+python forecast_tsa.py \
+  --weekly-ending 2026-12-13 \
+  --threshold 2400000 \
+  --threshold 2500000 \
+  --threshold 2600000
+```
+
+`backtest_tsa.py` produces:
+
+- `backtest_results.csv`: every complete weekly target and candidate forecast;
+- `model_comparison.csv`: MAE, RMSE, bias, MAPE, median absolute error, and interval coverage;
+- `threshold_probabilities.csv`: empirical residual-calibrated probabilities for requested thresholds.
+
+`forecast_tsa.py` produces `future_forecast.csv`, containing weekly and daily point forecasts, weekly residual interval estimates, and probabilities above requested weekly thresholds.
+
+### Initial 2024–2026 walk-forward result
+
+Using complete weeks and an expanding training history with no target-week or future-observation leakage:
+
+| Model | N | MAE | RMSE | Bias | MAPE |
+|---|---:|---:|---:|---:|---:|
+| 6-week growth | 152 | 44,302 | 62,687 | -3,159 | 1.834% |
+| 8-week growth | 152 | 45,536 | 64,349 | -4,205 | 1.878% |
+| 4-week growth | 152 | 44,369 | 66,627 | -4,229 | 1.845% |
+| Simple ensemble | 152 | 57,451 | 72,796 | 12,370 | 2.363% |
+| 364-day aligned | 152 | 73,721 | 94,824 | 39,256 | 2.983% |
+| Ridge seasonal | 152 | 79,146 | 100,593 | -7,391 | 3.327% |
+| 2-week analogue | 152 | 87,257 | 112,989 | 63,201 | 3.476% |
+| Recent 6-week median | 152 | 142,117 | 179,996 | 3,114 | 5.962% |
+
+In this initial validation, the 6-week growth model has the lowest RMSE. Its 80% and 95% rolling residual intervals cover 79.6% and 94.7% of held-out outcomes respectively. These statistics are a development result, not a proof of future calibration.
+
+The result is sensitive to the start date, revision availability, holiday shocks, and threshold definitions. Before market use, recalculate the comparison after every TSA revision and perform a pre-registered holdout comparison on the most recent complete weeks.
