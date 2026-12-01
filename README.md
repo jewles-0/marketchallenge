@@ -13,17 +13,32 @@ TSA publishes checkpoint counts; Kalshi weekly contracts settle on the arithmeti
 
 ## Setup
 
+Use Python 3.12. The system `python3` may point to another interpreter, so create and activate the project virtual environment explicitly:
+
 ```bash
-python3 -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
-python3 -m pip install -r requirements.txt
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -c "import pandas, requests, bs4; print(pandas.__version__)"
 ```
+
+If pandas reports `ModuleNotFoundError`, do not combine `pip install` with `python3` from a different environment. Always use `python -m pip` after activation or run `.venv/bin/python` directly.
 
 ## Scrape and update
 
+With the virtual environment activated:
+
 ```bash
-python3 scrape_tsa.py
-python3 scrape_tsa.py --start-year 2019 --end-year 2026
+python scrape_tsa.py
+python scrape_tsa.py --start-year 2019 --end-year 2026
+```
+
+Alternatively, without activation:
+
+```bash
+.venv/bin/python scrape_tsa.py
+.venv/bin/python model_tsa.py --daily tsa_daily.csv --growth-weeks 6
 ```
 
 The default run writes:
@@ -36,8 +51,8 @@ Run the scraper every morning. TSA may revise counts before a market expires, an
 ## Baseline forecast
 
 ```bash
-python3 model_tsa.py --daily tsa_daily.csv --growth-weeks 6
-python3 model_tsa.py --daily tsa_daily.csv --week-ending 2026-06-07 --growth-weeks 6
+python model_tsa.py --daily tsa_daily.csv --growth-weeks 6
+python model_tsa.py --daily tsa_daily.csv --week-ending 2026-06-07 --growth-weeks 6
 ```
 
 The baseline:
