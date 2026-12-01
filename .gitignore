@@ -5,3 +5,5 @@ __pycache__/
 .env
 .pytest_cache/
 .DS_Store
+tsa_daily.csv
+tsa_weekly.csv
