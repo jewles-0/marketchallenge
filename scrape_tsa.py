@@ -70,8 +70,11 @@ def scrape_years(years: list[int], timeout: int = 30) -> pd.DataFrame:
     frames: list[pd.DataFrame] = []
     failures: list[str] = []
 
-    source_urls = [(str(year), f"{BASE_URL}/{year}") for year in years]
-    source_urls.append(("current", BASE_URL))
+    current_year = date.today().year
+    historical_years = [year for year in years if year < current_year]
+    source_urls = [(str(year), f"{BASE_URL}/{year}") for year in historical_years]
+    if min(years) <= current_year <= max(years):
+        source_urls.append((str(current_year), BASE_URL))
 
     for label, url in source_urls:
         try:
@@ -104,6 +107,9 @@ def main() -> int:
     parser.add_argument("--daily-output", type=Path, default=Path("tsa_daily.csv"))
     parser.add_argument("--weekly-output", type=Path, default=Path("tsa_weekly.csv"))
     args = parser.parse_args()
+
+    if args.start_year > args.end_year:
+        parser.error("--start-year cannot be later than --end-year")
 
     years = list(range(args.start_year, args.end_year + 1))
     data = scrape_years(years, timeout=args.timeout)

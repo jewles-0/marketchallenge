@@ -71,3 +71,11 @@ This is deliberately a baseline, not a final market forecast. Thanksgiving, East
 - Do not compare a week to the exact calendar date one year prior; use 364 days (52 weeks).
 - Mark holiday weeks explicitly before blending or calibrating models.
 - Holiday weeks may publish late, especially over federal holidays.
+
+TSA posts 2026 data on the current passenger-volumes page:
+
+```text
+https://www.tsa.gov/travel/passenger-volumes
+```
+
+The scraper uses that page for the current year and `/2025`, `/2024`, and older year-specific pages only for historical years.
