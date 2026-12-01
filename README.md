@@ -79,3 +79,342 @@ https://www.tsa.gov/travel/passenger-volumes
 ```
 
 The scraper uses that page for the current year and `/2025`, `/2024`, and older year-specific pages only for historical years.
+
+## Modeling roadmap
+
+The objective is to produce calibrated probabilities for TSA passenger-volume events, particularly Kalshi's weekly `KXTSAW` average-daily-count contracts and daily `KXTSAD` contracts. The model should be tested against out-of-sample settled outcomes before those probabilities are compared with market prices.
+
+### Target definitions
+
+The model maintains two separate targets:
+
+- **Weekly target:** the arithmetic mean of the daily checkpoint counts for Monday through Sunday. The week is labeled by its Sunday date.
+- **Daily target:** the TSA count for one calendar date. `KXTSAD` contracts may also resolve to a threshold or interval rather than a raw count, so the final forecast should output a probability distribution over that exact event definition.
+
+A partial week must be excluded until every day in the Monday–Sunday period has been published and reconciled. For a future week, missing days should remain inside the uncertainty distribution rather than being replaced with historical defaults.
+
+### Data preparation
+
+`tsa_daily.csv` is the authoritative raw daily dataset produced by `scrape_tsa.py`. `tsa_weekly.csv` is the derived Monday–Sunday settlement series.
+
+Preparation rules:
+
+1. Parse dates as timezone-naive calendar dates in ISO format.
+2. Remove duplicate dates, retaining the most recently scraped TSA value.
+3. Preserve all calendar days from 2019 onward.
+4. Re-run the scraper on the update schedule; revisions replace previously scraped values.
+5. Use complete weeks only for weekly modeling and backtesting.
+6. Exclude 2020–2022 from post-COVID trend estimates, but retain 2019 as a seasonal reference and 2023 onward as the primary comparable period.
+7. Version raw and processed snapshots when possible, because later revisions should not silently change earlier backtest labels.
+
+A reproducible feature table should contain at least:
+
+- `week_ending_sunday`
+- `daily_count` or `weekly_average`
+- calendar year, month, ISO week, day of week
+- 364-day-aligned prior-year count
+- 364-day-aligned prior-year weekly average
+- 4-, 6-, and 8-week recent growth rates
+- 2019 seasonal percentile or analogue
+- holiday flags and days relative to holidays
+- COVID-period indicator
+- missing-day and revision indicators
+- percentage and absolute change from the last 52 weekly observations
+
+### Holiday and seasonal features
+
+Holiday effects should be encoded as binary or distance-based features rather than as one generic “holiday” category. A seasonally adjusted model should consider:
+
+- New Year's Day
+- Martin Luther King Jr. Day
+- Presidents' Day
+- Memorial Day
+- Juneteenth
+- Independence Day
+- Labor Day
+- Columbus/Indigenous Peoples' Day
+- Veterans Day
+- Thanksgiving
+- Christmas
+- Easter
+- summer travel periods
+- school and event travel patterns when supported by data
+
+The week containing a holiday should be compared with the corresponding 364-day-aligned week, because holidays move between calendar dates and weekdays. Weather, airport disruptions, travel advisories, fares, and government shutdowns should be added only if a reliable, publicly available, lag-corrected source is available.
+
+## Candidate forecasting models
+
+Start with simple baselines, then compare increasingly flexible models using the same walk-forward protocol.
+
+### 1. 364-day baseline
+
+Forecast the target week using the count from 364 days earlier:
+
+$$
+\hat y_t = y_{t-364}
+$$
+
+This baseline keeps weekday alignment and is a strong reference class for a 52-week seasonal pattern.
+
+### 2. Recent-growth baseline
+
+Take the aligned prior-year count and multiply it by the median year-over-year growth observed over the latest 4, 6, or 8 complete comparable weeks:
+
+$$
+\hat y_t = y_{t-364}\left(1 + \operatorname{median}(g_{t-k})\right)
+$$
+
+The model compares a robust recent trend with the 364-day-aligned series. Sensitivity to the 4-, 6-, and 8-week windows will be reported.
+
+### 3. Recent-level or rolling-window baseline
+
+Use rolling medians and trimmed means of:
+
+- the latest 4, 6, or 8 weekly counts;
+- analogous weeks from the previous 52-week period; and
+- corresponding weeks in 2023–2025.
+
+A rolling model captures a changing level but can be too sensitive to a short-lived disruption.
+
+### 4. Linear seasonal and holiday regression
+
+Fit a transparent regression with post-COVID observations and only features justified by the data:
+
+$$
+y_t = \beta_0 + f(\text{week of year}) + \beta^{T}H_t + \beta_1 t + \epsilon_t
+$$
+
+Possible specifications include:
+
+- an annual trend with cyclic Fourier terms for seasonality;
+- year-over-year growth rather than raw counts;
+- dummy variables for major holidays and holiday-adjacent weeks;
+- interactions between holidays and recent travel growth;
+- robust regression to reduce sensitivity to shocks; and
+- regularized ridge or elastic-net models for a larger feature set.
+
+### 5. Autoregressive and state-space models
+
+Candidate time-series models include:
+
+- ARIMA or SARIMA;
+- dynamic regression with holiday and trend features;
+- autoregressive features such as $y_{t-1}$, $y_{t-7}$, and $y_{t-364}$;
+- exponential smoothing; and
+- structural state-space models with trend and seasonal components.
+
+The primary validation criterion is out-of-sample forecast accuracy, not low in-sample $R^2$.
+
+### 6. Gradient-boosted and ensemble models
+
+For a sufficiently large validation set, tree-based or gradient-boosted models can combine seasonal, holiday, level, and growth features. Their results should be compared with transparent baselines. An ensemble may be a weighted blend of:
+
+- the 364-day baseline;
+- recent-growth forecast;
+- the holiday regression; and
+- a time-series or regularized model.
+
+Weights should be chosen using only training and validation data. Equal weights are a valid defensible benchmark.
+
+## Exploratory and statistical analysis
+
+Before finalizing a model, the following checks should be recorded.
+
+### Distribution and stationarity
+
+- Daily and weekly summary statistics
+- Histograms and box plots by year and month
+- ACF and PACF plots
+- Ljung–Box tests for residual autocorrelation
+- Augmented Dickey–Fuller or KPSS tests as diagnostics
+- Rolling variance and changepoint plots
+
+Stationarity tests are supporting evidence, not automatic proof that differencing or raw levels are appropriate.
+
+### Dependence and seasonal structure
+
+- Correlation between a week and its 364-day-aligned counterpart
+- Correlation with 2019 seasonal shape
+- Day-of-week means and distributions
+- Consecutive-day autocorrelation
+- Partial-week versus full-week revision patterns
+- Distribution of daily errors after aggregating to weeks
+
+### Hypothesis tests
+
+Tests should be interpreted cautiously because consecutive observations are not independent:
+
+- paired or bootstrap comparisons of competing models;
+- coefficient estimates and confidence intervals for holiday effects;
+- bootstrap confidence intervals for median year-over-year growth;
+- seasonal-peak confidence intervals;
+- Welch or permutation tests for broad COVID-versus-post-COVID differences;
+- tests for residual autocorrelation and heteroskedasticity.
+
+A statistically significant seasonal effect is not sufficient if the expected economic or travel magnitude is too small to improve calibration or market decisions.
+
+### Outlier and revision checks
+
+Before removing an observation, investigate whether it is:
+
+- a true holiday or weather disruption;
+- a partial revision or incomplete week;
+- a scraping or parsing error;
+- a duplicate date;
+- a TSA revision; or
+- a structural break.
+
+Outliers should not be silently deleted. Any cleaning rule should be stated, tested, and recorded in code.
+
+## Backtesting protocol
+
+Backtesting must be walk-forward. At each target week:
+
+1. Use only observations published before that target week.
+2. Use only data revisions that would have been available at the forecast time.
+3. Exclude the target week and any later observations from fitting.
+4. Fit candidate models only on the training window.
+5. Generate a point forecast and uncertainty interval.
+6. Compare against the complete settled TSA outcome.
+7. Advance one week and repeat.
+
+Recommended starting periods:
+
+- development sample: 2023–2024;
+- validation sample: 2025;
+- 2026 backtests: only complete historical weeks available before each forecast;
+- no random cross-validation that shuffles adjacent time periods.
+
+Models must use complete and complete-only training labels. If revisions are material, backtests should include revision timestamps or label the backtest as using final revised outcomes.
+
+## Forecast uncertainty
+
+A point estimate alone is not enough for a probability on a threshold. For each target, produce:
+
+- a median or mean forecast;
+- a residual-based empirical prediction distribution;
+- bootstrap or rolling-origin prediction intervals;
+- 80% and 95% probability intervals;
+- interval asymmetry if residual skewness is meaningful;
+- probability estimates for each contract resolution rule.
+
+A simple residual calibration approach is:
+
+$$
+P(Y \le c) \approx \frac{1}{n}\sum_{i=1}^{n}\mathbf 1(\hat y_i + r_i \le c)
+$$
+
+where $r_i$ is an eligible historical forecast error. If training yields residuals $r_i$, apply the model's in-sample or rolling-origin residual distribution to the future point forecast:
+
+$$
+P(Y \in (a,b]) = \frac{1}{n}\sum_i \mathbf 1(a < \hat y_t+r_i \le b)
+$$
+
+For threshold contracts, calibrate the estimated probability with the empirical fraction of outcomes below or above the threshold. A raw residual count may be supplemented by a logistic or isotonic calibration fit, but the calibration fit must be separate from the training and forecast data.
+
+## Model-comparison metrics
+
+Report all of the following for walk-forward predictions:
+
+- Mean absolute error (MAE)
+- Root mean squared error (RMSE)
+- Mean absolute percentage error (MAPE)
+- Mean forecast bias
+- Median absolute error
+- 80% and 95% interval coverage
+- Interval width
+- Brier score for binary threshold events
+- Log loss for calibrated binary probabilities
+- Brier skill score relative to the 364-day or market baseline
+- threshold accuracy for every contract threshold tested
+- Diebold–Mariano or bootstrap paired comparisons when appropriate
+
+For market-facing binary events:
+
+$$
+\text{Brier} = \frac{1}{N}\sum_{i=1}^{N}(q_i-o_i)^2
+$$
+
+where $q_i$ is the model probability and $o_i \in \{0,1\}$ is the settled outcome.
+
+Report market-price calibration where settled-market data are available. Compare the model against the final market probability and a constant 50% probability; do not claim a model is superior solely because it had lower MAE when its probability calibration was poor.
+
+## Probability-to-action framework
+
+The model should explicitly separate estimation from the betting decision.
+
+For a candidate binary contract at price $p$ and estimated probability $q$:
+
+$$
+E[\text{profit per dollar}] = \frac{q}{p} - 1
+$$
+
+and the expected profit for stake $s$ is:
+
+$$
+E[\text{profit}] = s\left(\frac{q}{p}-1\right)
+$$
+
+If the model estimates $q$ for the YES side, NO must use $1-q$ and the NO price $1-p$. The model should not convert the same raw edge on both sides.
+
+A decision record should include:
+
+- exact contract resolution question;
+- side;
+- timestamped market price;
+- model probability;
+- edge $|q-p|$;
+- uncertainty and scenario analysis;
+- stake rule;
+- source and timestamp of the latest TSA observation;
+- reason for taking or skipping the contract;
+- expected profit; and
+- settled outcome and realized profit.
+
+Stake sizing should be conservative and tied to a validated edge. A reasonable starting rule is:
+
+- no bet below a predefined probability gap;
+- no position that would exceed a unit-level bankroll limit;
+- reduced stakes when interval uncertainty is wide or the model's historical calibration is weak;
+- no bet for a $q=p$ or low-edge disagreement;
+- explicit cash-holding as a valid outcome.
+
+The exact stake formula and threshold should be fixed before observing target outcomes. Kelly-style sizing may be tested, but fractional or capped versions are safer than full Kelly with five small-sample binary bets.
+
+## Reproducibility requirements
+
+The final repository should support:
+
+- environment setup from `requirements.txt`;
+- a one-command data refresh;
+- complete-versioned outputs;
+- a deterministic backtest run;
+- random seeds for bootstrap or machine-learning components;
+- unit tests for date alignment, holiday flags, weekly aggregation, revisions, and thresholds;
+- archived model and probability outputs; and
+- a bet log separate from model code.
+
+Useful future scripts and outputs:
+
+- `backtest_tsa.py`: rolling-origin model comparison;
+- `test_backtest_tsa.py`: aggregation and leakage tests;
+- `forecast_tsa.py`: future point and probability forecasts;
+- `bet_log.csv`: timestamped contract, price, probability, stake, outcome, and profit fields;
+- `backtest_results.csv`: per-week predictions and errors;
+- `calibration.csv`: binned forecast probabilities and realized frequencies;
+- `model_comparison.csv`: MAE, RMSE, Brier, coverage, and paired comparisons.
+
+## Final validation checklist
+
+Before using a probability for a market decision, verify:
+
+- the exact Monday–Sunday or calendar-day settlement period;
+- that no future TSA counts were used;
+- that no 2026 partial week was treated as settled;
+- that the forecast uses only public information available at entry time;
+- that holiday treatment matches the target year;
+- that revision and update timing are handled correctly;
+- that the probability is calibrated rather than merely overconfident;
+- that the market-price and model-probability directions are compared correctly;
+- that stake sizing and bankroll constraints are applied consistently; and
+- that realized outcomes are reconciled to the final revised TSA data.
