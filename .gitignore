@@ -9,3 +9,4 @@ __pycache__/
 # Per-machine scheduler logs (contain local paths; would conflict between teammates)
 logs/
 update_log.csv
+market_backtest_rows.csv
