@@ -1,0 +1,4 @@
+week_ending_sunday,forecast,forecast_mad,nearest_holiday,distance_days_to_holiday,holiday_in_target_week,stability_score
+2026-12-13,2369948,43646,Christmas,12,none,83.4
+2026-12-20,2543398,43646,Christmas,5,none,65.9
+2026-12-27,2623756,43646,Christmas,2,Christmas,33.4

@@ -1,0 +1,2 @@
+weekly_target,weekly_forecast,daily_target,daily_forecast,weekly_residual_p05,weekly_residual_p50,weekly_residual_p95,probability_above_2400000,probability_above_2500000,probability_above_2600000
+2026-12-13,2344530,2026-12-11,2536472,2249305,2335780,2447200,0.11764705882352941,0.0196078431372549,0.006535947712418301

@@ -5,15 +5,7 @@ __pycache__/
 .env
 .pytest_cache/
 .DS_Store
-tsa_daily.csv
-tsa_weekly.csv
-backtest_results.csv
-model_comparison.csv
-threshold_probabilities.csv
-future_forecast.csv
+
+# Per-machine scheduler logs (contain local paths; would conflict between teammates)
 logs/
 update_log.csv
-market_context.csv
-daily_candidates.csv
-weekly_candidates.csv
-bet_log.csv
