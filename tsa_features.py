@@ -115,3 +115,62 @@ def cyclic_week_features(index: pd.DatetimeIndex) -> pd.DataFrame:
     ):
         frame[name] = [1.0 if name in holiday_names(sunday) else 0.0 for sunday in index]
     return frame
+
+
+def days_known(week_ending, as_of) -> int:
+    """Number of the week's Mon-Sun dates TSA has published by a 9 AM ET forecast on `as_of` (data through as_of - 1).
+
+    Returns 0-7: 0 = nothing known yet, 7 = the week is complete.
+    """
+    sunday = pd.Timestamp(week_ending).normalize()
+    last_known = pd.Timestamp(as_of).normalize() - pd.Timedelta(days=1)
+    monday = sunday - pd.Timedelta(days=6)
+    return int(min(max((last_known - monday).days + 1, 0), 7))
+
+
+def weekly_from_daily(predicted: pd.Series, actual: pd.Series, as_of) -> pd.DataFrame:
+    """Turn daily predictions into Mon-Sun weekly-average predictions, the way Kalshi KXTSAW settles.
+
+    Shared by every model so weekly numbers are built the same way.
+
+    predicted: daily predicted counts indexed by date (from any model).
+    actual:    published daily counts indexed by date (e.g. load_complete_daily(...)).
+    as_of:     forecast date. Only actual counts dated <= as_of - 1 are used (no future data);
+               every other day in the week must have a prediction.
+
+    Returns one row per Mon-Sun week that `predicted` touches:
+      week_ending, as_of, days_known (real counts used), days_predicted, weekly_forecast (unrounded mean).
+    Raises ValueError if a week has a day that is neither known nor predicted.
+    """
+    as_of = pd.Timestamp(as_of).normalize()
+    last_known = as_of - pd.Timedelta(days=1)
+    predicted = predicted.copy()
+    predicted.index = pd.DatetimeIndex(predicted.index).normalize()
+    known = actual.copy()
+    known.index = pd.DatetimeIndex(known.index).normalize()
+    known = known[known.index <= last_known].dropna()
+
+    sundays = sorted({d + pd.Timedelta(days=(6 - d.dayofweek)) for d in predicted.index})
+    rows = []
+    for sunday in sundays:
+        week = pd.date_range(sunday - pd.Timedelta(days=6), sunday, freq="D")
+        values, n_known, n_pred, missing = [], 0, 0, []
+        for day in week:
+            if day in known.index:
+                values.append(float(known.loc[day]))
+                n_known += 1
+            elif day in predicted.index and pd.notna(predicted.loc[day]):
+                values.append(float(predicted.loc[day]))
+                n_pred += 1
+            else:
+                missing.append(day.date().isoformat())
+        if missing:
+            raise ValueError(f"Week ending {sunday.date()}: no actual or prediction for {', '.join(missing)}")
+        rows.append({
+            "week_ending": sunday,
+            "as_of": as_of,
+            "days_known": n_known,
+            "days_predicted": n_pred,
+            "weekly_forecast": sum(values) / 7,
+        })
+    return pd.DataFrame(rows)

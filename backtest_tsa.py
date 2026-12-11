@@ -84,7 +84,17 @@ def binary_brier(probabilities: np.ndarray, outcomes: np.ndarray) -> float:
     return float(np.mean((probabilities - outcomes) ** 2))
 
 
-def interval_metrics(errors: np.ndarray, forecasts: np.ndarray, actual: np.ndarray) -> dict:
+MIN_PRIOR_ERRORS = 20
+
+
+def interval_metrics(errors: np.ndarray, forecasts: np.ndarray, actual: np.ndarray,
+                     min_prior: int = MIN_PRIOR_ERRORS) -> dict:
+    """Out-of-sample interval coverage, in time order.
+
+    Each week's interval half-width is the 80%/95% quantile of |error| over EARLIER weeks only,
+    so coverage is a real test (not ~80%/95% by construction). Weeks with fewer than `min_prior`
+    earlier errors are skipped; `interval_n` says how many weeks were scored.
+    """
     errors = np.asarray(errors, dtype=float)
     forecasts = np.asarray(forecasts, dtype=float)
     actual = np.asarray(actual, dtype=float)
@@ -93,13 +103,15 @@ def interval_metrics(errors: np.ndarray, forecasts: np.ndarray, actual: np.ndarr
     forecasts = forecasts[valid]
     actual = actual[valid]
 
-    result = {}
-    for coverage, quantile in ((0.80, 0.80), (0.95, 0.95)):
-        half_width = np.quantile(np.abs(errors), quantile)
-        result[f"coverage_{int(coverage * 100)}"] = float(
-            np.mean((actual >= forecasts - half_width) & (actual <= forecasts + half_width))
-        )
-        result[f"width_{int(coverage * 100)}"] = float(2 * half_width)
+    result = {"interval_n": max(len(errors) - min_prior, 0)}
+    for level in (0.80, 0.95):
+        hits, widths = [], []
+        for i in range(min_prior, len(errors)):
+            half_width = np.quantile(np.abs(errors[:i]), level)
+            hits.append(forecasts[i] - half_width <= actual[i] <= forecasts[i] + half_width)
+            widths.append(2 * half_width)
+        result[f"coverage_{int(level * 100)}"] = float(np.mean(hits)) if hits else np.nan
+        result[f"width_{int(level * 100)}"] = float(np.mean(widths)) if widths else np.nan
     return result
 
 
@@ -155,21 +167,40 @@ def score_table(results: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows).sort_values("rmse")
 
 
+def best_prior_model(results: pd.DataFrame, target: pd.Timestamp,
+                     min_prior: int = MIN_PRIOR_ERRORS) -> str | None:
+    """Lowest-RMSE model using only weeks before `target` (no hindsight in model choice)."""
+    prior = results.loc[results.index < target]
+    best, best_rmse = None, np.inf
+    for model in (column for column in results.columns if column != "actual"):
+        errors = (prior["actual"] - prior[model]).dropna()
+        if len(errors) < min_prior:
+            continue
+        rmse = float(np.sqrt(np.mean(errors.to_numpy() ** 2)))
+        if rmse < best_rmse:
+            best, best_rmse = model, rmse
+    return best
+
+
 def threshold_probabilities(results: pd.DataFrame, model: str, thresholds: list[float]) -> pd.DataFrame:
-    forecast = results[model]
-    errors = results["actual"] - forecast
+    """P(weekly average > threshold) from each week's point forecast plus EARLIER errors only.
+
+    model: a column name, or "auto" to pick, for every week, the model with the lowest RMSE on earlier weeks.
+    """
     rows = []
-    for target in forecast.index:
-        prior_errors = (results.loc[results.index < target, "actual"] - results.loc[results.index < target, model]).dropna().to_numpy()
-        point = forecast.loc[target]
-        if not np.isfinite(point) or len(prior_errors) < 20:
+    for target in results.index:
+        chosen = best_prior_model(results, target) if model == "auto" else model
+        point = results.loc[target, chosen] if chosen else np.nan
+        prior = results.loc[results.index < target]
+        prior_errors = (prior["actual"] - prior[chosen]).dropna().to_numpy() if chosen else np.array([])
+        if not np.isfinite(point) or len(prior_errors) < MIN_PRIOR_ERRORS:
             probabilities = {threshold: np.nan for threshold in thresholds}
         else:
             probabilities = {
-                threshold: float(np.mean((np.asarray(prior_errors) + point) > threshold))
+                threshold: float(np.mean((prior_errors + point) > threshold))
                 for threshold in thresholds
             }
-        rows.append({"week_ending": target, **probabilities})
+        rows.append({"week_ending": target, "model": chosen, **probabilities})
     return pd.DataFrame(rows).set_index("week_ending")
 
 
@@ -196,10 +227,10 @@ def main() -> int:
     scores.to_csv(args.score_output, index=False)
 
     if args.threshold:
-        best = scores.iloc[0]["model"]
-        probabilities = threshold_probabilities(results, best, args.threshold)
+        probabilities = threshold_probabilities(results, "auto", args.threshold)
         probabilities.to_csv(args.probability_output, index_label="week_ending")
-        print(f"Threshold probabilities use model: {best}")
+        picks = probabilities["model"].dropna().value_counts().to_dict()
+        print(f"Threshold probabilities pick each week's model from earlier weeks only: {picks}")
     else:
         args.probability_output.write_text("threshold,probability\n")
 

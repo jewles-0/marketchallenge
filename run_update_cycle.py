@@ -41,6 +41,12 @@ def main() -> int:
 
     try:
         run([str(PYTHON), "scrape_tsa.py", "--start-year", "2019", "--end-year", str(now.year)])
+
+        # Kalshi history is nice-to-have: a Kalshi outage should not block the TSA forecast.
+        try:
+            run([str(PYTHON), "fetch_kalshi.py"])
+        except subprocess.CalledProcessError as exc:
+            append_log("warning", f"fetch_kalshi.py failed with exit code {exc.returncode}; kept previous kalshi_history.csv")
         run([str(PYTHON), "backtest_tsa.py", "--start-year", "2024", "--threshold", "2400000", "--threshold", "2500000", "--threshold", "2600000"])
 
         # Forecast the next Sunday after the latest complete TSA Sunday and the next calendar day.

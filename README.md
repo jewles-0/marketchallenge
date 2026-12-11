@@ -23,6 +23,15 @@ python -m pip install -r requirements.txt
 python -c "import pandas, requests, bs4; print(pandas.__version__)"
 ```
 
+The ML packages (`statsmodels`, `xgboost`, `shap`) are in `requirements.txt` too. **On a Mac, XGBoost also needs the OpenMP runtime**, which pip cannot install. Install [Homebrew](https://brew.sh) if you don't have it, then:
+
+```bash
+brew install libomp
+python -c "import statsmodels, xgboost, shap; print('ML packages OK')"
+```
+
+Without it, `import xgboost` fails with `libxgboost.dylib could not be loaded`.
+
 If pandas reports `ModuleNotFoundError`, do not combine `pip install` with `python3` from a different environment. Always use `python -m pip` after activation or run `.venv/bin/python` directly.
 
 ## Scrape and update
@@ -489,13 +498,15 @@ Using complete weeks and an expanding training history with no target-week or fu
 | 2-week analogue | 152 | 87,257 | 112,989 | 63,201 | 3.476% |
 | Recent 6-week median | 152 | 142,117 | 179,996 | 3,114 | 5.962% |
 
-In this initial validation, the 6-week growth model has the lowest RMSE. Its 80% and 95% rolling residual intervals cover 79.6% and 94.7% of held-out outcomes respectively. These statistics are a development result, not a proof of future calibration.
+In this initial validation, the 6-week growth model has the lowest RMSE.
+
+Interval coverage and threshold probabilities are now strictly out-of-sample (2026-12-11 fix). Each week's interval uses only errors from earlier weeks, and needs at least 20 of them, so 133 of 153 weeks are scored. `threshold_probabilities.csv` picks each week's model by RMSE on earlier weeks only and records the choice in a `model` column. On that basis (data through 2026-12-06), the 6-week growth model's 80% interval covers 78.2% of outcomes and its 95% interval only 90.2%: the tails are too narrow. Brier scores for the 2.4M / 2.5M / 2.6M weekly thresholds are 0.085 / 0.087 / 0.067. (An earlier version measured coverage on the same errors that set the interval width, which always gave about 80% / 95%.) These statistics are a development result, not a proof of future calibration.
 
 The result is sensitive to the start date, revision availability, holiday shocks, and threshold definitions. Before market use, recalculate the comparison after every TSA revision and perform a pre-registered holdout comparison on the most recent complete weeks.
 
 ## Automatic scheduled updates
 
-On macOS, `run_update_cycle.py` refreshes TSA data, reruns the walk-forward comparison, and regenerates forecasts at 9:00 AM and 6:00 PM New York time. The scheduled job also runs once immediately after installation. It stops performing updates after **2026-12-22**, while remaining harmless if launchd invokes it later.
+On macOS, `run_update_cycle.py` refreshes TSA data and Kalshi market history (a Kalshi failure is logged as a warning and does not stop the run), reruns the walk-forward comparison, and regenerates forecasts at 9:00 AM and 6:00 PM New York time. The scheduled job also runs once immediately after installation. It stops performing updates after **2026-12-22**, while remaining harmless if launchd invokes it later.
 
 Install and start the scheduler:
 
