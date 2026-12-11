@@ -59,6 +59,12 @@ def main() -> int:
             "--threshold", "2600000",
         ])
 
+        # Model-vs-Kalshi check on the newest settled weeks (uses cached prices; downloads only new markets).
+        try:
+            run([str(PYTHON), "market_backtest.py", "--daily", "tsa_daily.csv"])
+        except subprocess.CalledProcessError as exc:
+            append_log("warning", f"market_backtest.py failed with exit code {exc.returncode}")
+
         append_log("success")
         print("TSA data, backtest, and forecast refreshed successfully.")
         return 0

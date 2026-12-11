@@ -27,40 +27,13 @@ import numpy as np
 import pandas as pd
 import requests
 
-from forecast_tsa import daily_growth_forecast
-from tsa_features import load_complete_daily, weekly_from_daily
+from forecast_tsa import nowcast, published_through  # noqa: F401 (published_through re-exported for tests)
+from tsa_features import load_complete_daily
 
 API_BASE = "https://api.elections.kalshi.com/trade-api/v2"
 NY = ZoneInfo("America/New_York")
 DAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 MIN_PRIOR_WEEKS = 20
-
-
-# ---------------------------------------------------------------- TSA timing
-
-def published_through(as_of: pd.Timestamp) -> pd.Timestamp:
-    """Last date TSA has published by late morning on `as_of`.
-
-    TSA posts Monday-Friday by 9 AM. Tue-Fri post the previous day; Monday's post covers the weekend.
-    On Saturday and Sunday nothing new is posted, so the latest date is Thursday.
-    (Holiday publication delays are ignored.)
-    """
-    as_of = pd.Timestamp(as_of).normalize()
-    if as_of.dayofweek == 5:  # Saturday
-        return as_of - pd.Timedelta(days=2)
-    if as_of.dayofweek == 6:  # Sunday
-        return as_of - pd.Timedelta(days=3)
-    return as_of - pd.Timedelta(days=1)
-
-
-def nowcast(daily: pd.Series, week_ending: pd.Timestamp, entry_date: pd.Timestamp) -> tuple[float, int]:
-    """Weekly-average forecast as of `entry_date`, using only data TSA had published then."""
-    last = published_through(entry_date)
-    history = daily.loc[:last]
-    week = pd.date_range(week_ending - pd.Timedelta(days=6), week_ending, freq="D")
-    predicted = pd.Series({day: daily_growth_forecast(history, day) for day in week if day > last}, dtype=float)
-    row = weekly_from_daily(predicted.reindex(week), history, last + pd.Timedelta(days=1)).iloc[0]
-    return float(row["weekly_forecast"]), int(row["days_known"])
 
 
 # ---------------------------------------------------------------- Kalshi prices
