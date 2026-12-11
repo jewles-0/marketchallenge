@@ -37,6 +37,21 @@ def test_future_counts_do_not_change_earlier_predictors():
     )
 
 
+def test_holiday_window_and_growth_ratio():
+    features = pd.read_csv(Path(__file__).resolve().parent / "features.csv").set_index("date")
+
+    # Thanksgiving 2025 was Nov 27. The Sunday after (Nov 30) is a peak travel day and must be flagged.
+    assert features.loc["2025-11-27", "is_thanksgiving"] == 1
+    assert features.loc["2025-11-30", "near_thanksgiving"] == 1
+    assert features.loc["2025-11-30", "days_to_nearest_holiday"] == 3
+    assert features.loc["2025-11-30", "after_holiday"] == 1
+    assert features.loc["2025-12-01", "near_thanksgiving"] == 0
+
+    # Year-over-year growth should be a plausible ratio, not a count or a missing value.
+    assert features["yoy_ratio_28"].between(0.8, 1.5).all()
+
+
 if __name__ == "__main__":
     test_future_counts_do_not_change_earlier_predictors()
-    print("PASS: Changing December 7 and later counts left all predictors through December 7 unchanged.")
+    test_holiday_window_and_growth_ratio()
+    print("PASS: no leakage through December 7, and holiday/growth features look right.")
