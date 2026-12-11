@@ -400,6 +400,31 @@ Stake sizing should be conservative and tied to a validated edge. A reasonable s
 
 The exact stake formula and threshold should be fixed before observing target outcomes. Kelly-style sizing may be tested, but fractional or capped versions are safer than full Kelly with five small-sample binary bets.
 
+## Model vs. Kalshi backtest
+
+`market_backtest.py` checks whether the model actually beats Kalshi. For every settled weekly
+`KXTSAW` market since June 2024, and for each day of the week as an entry day (noon New York time),
+it compares the model's probability with Kalshi's real bid/ask **at that same moment**:
+
+- the forecast uses only TSA days published by then (TSA posts Mon-Fri; on weekends the latest day is Thursday),
+  built with the shared `weekly_from_daily()` helper;
+- the probability uses errors from earlier weeks at the same entry day;
+- Kalshi quotes come from the public hourly price history and are cached in `kalshi_entry_prices.csv`;
+- a simulated trade buys one $1 contract at the ask (or NO at 1 - bid) only when the edge after Kalshi's fee is at least 5 points.
+
+```bash
+.venv/bin/python market_backtest.py                 # uses the price cache; first run downloads ~2,300 markets
+.venv/bin/python market_backtest.py --edge 0.08 --entry-hour 18
+```
+
+Outputs `market_backtest_summary.csv` (per entry day: model vs. market Brier, trades, win rate, profit)
+and `market_backtest_rows.csv` (every market x entry day). Lynna reads the evaluation; Vera uses it to set bet rules.
+
+Result on the 2026-12-11 snapshot (2,259 markets, June 2024 - Dec 2026): **the market's mid price has a lower
+Brier score than the current model at every entry day** (e.g. Mon 0.036 vs 0.046, Fri 0.020 vs 0.032), and
+simulated trades lose money from Thursday on. Kalshi traders already use the published days. The model only
+adds a little information early in the week. A better daily model must beat this benchmark before any bet.
+
 ## Market decision tool
 
 Use `market_decision.py` to convert a model probability and live contract price into contract count and expected profit:
