@@ -48,6 +48,16 @@ The default run writes:
 
 Run the scraper every morning. TSA may revise counts before a market expires, and revisions are retained by re-running the update. The scraper de-duplicates each date and keeps the most recently fetched row.
 
+A frozen snapshot for model building lives in `data/tsa_daily_2026-12-11.csv` (data through 2026-12-10).
+
+### Kalshi market history
+
+```bash
+.venv/bin/python fetch_kalshi.py
+```
+
+Writes `kalshi_history.csv`: every settled weekly (`KXTSAW`, since July 2021) and daily (`KXTSAD`, since October 2026) TSA market from Kalshi's public API, with threshold, last price, volume, result and settled value. See [DATA_SOURCES.md](DATA_SOURCES.md) for sources, settlement rules and known gaps.
+
 ## Baseline forecast
 
 ```bash
