@@ -1,0 +1,6 @@
+Model,Period,MAE,RMSE
+Calendar only,Validation,140034.0,176621.0
+Calendar + History,Validation,101760.0,131596.0
+Previous-year baseline,Validation,81593.0,125334.0
+Calendar + History,Test,112243.2,155622.88
+Previous-year baseline,Test,90474.77,138887.26
