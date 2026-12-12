@@ -1,0 +1,200 @@
+import pandas as pd
+import numpy as np
+
+# Load historical predictions
+df = pd.read_csv("backtest_results.csv")
+df["week_ending"] = pd.to_datetime(df["week_ending"])
+
+# Use only the validation period
+df = df[df["week_ending"].between("2024-12-30", "2025-12-28")]
+
+# Evaluate the existing growth baseline
+errors = df["actual"] - df["growth6"]
+
+mae = np.mean(np.abs(errors))
+rmse = np.sqrt(np.mean(errors ** 2))
+bias = np.mean(errors)
+
+print("Baseline Model Evaluation")
+print("MAE:", round(mae, 2))
+print("RMSE:", round(rmse, 2))
+print("Bias:", round(bias, 2))
+
+# Evaluate weekly forecasts by days known
+market = pd.read_csv("market_backtest_rows.csv")
+market["target_date"] = pd.to_datetime(market["target_date"])
+
+market = market[market["target_date"].between(
+    "2024-12-30", "2025-12-28"
+)]
+
+# Keep weekly markets only
+market = market[market["ticker"].str.contains("TSAW")]
+
+# Avoid counting the same weekly forecast multiple times
+market = market.drop_duplicates(
+    subset=["target_date", "days_known"]
+).copy()
+
+market["error"] = market["actual"] - market["forecast"]
+
+results = market.groupby("days_known")["error"].agg(
+    MAE=lambda x: np.mean(np.abs(x)),
+    RMSE=lambda x: np.sqrt(np.mean(x**2)),
+    Bias="mean"
+)
+
+print("\nModel Accuracy by Days Known")
+print(results.round(2))
+
+# Compare model probabilities against Kalshi
+bets = pd.read_csv("market_backtest_rows.csv")
+bets["target_date"] = pd.to_datetime(bets["target_date"])
+
+# Use validation dates only
+bets = bets[bets["target_date"].between(
+    "2024-12-30", "2025-12-28"
+)]
+
+bets = bets[bets["ticker"].str.contains("TSAW")].copy()
+
+# Compare both methods on the same available contracts
+bets = bets.dropna(subset=[
+    "model_prob", "market_mid", "outcome"
+])
+
+# Calculate Brier scores
+bets["model_brier"] = (bets["model_prob"] - bets["outcome"]) ** 2
+bets["market_brier"] = (bets["market_mid"] - bets["outcome"]) ** 2
+
+comparison = bets.groupby("entry_day")[
+    ["model_brier", "market_brier"]
+].mean()
+
+comparison = comparison.reindex([
+    "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"
+])
+
+print("\nBrier Score Comparison")
+print(comparison.round(4))
+
+# Evaluate liquid markets only
+liquid = bets[bets["liquid"].astype(str).str.lower() == "true"]
+
+liquid_comparison = liquid.groupby("entry_day").agg(
+    Model_Brier=("model_brier", "mean"),
+    Market_Brier=("market_brier", "mean"),
+    Contracts=("ticker", "count")
+)
+
+liquid_comparison = liquid_comparison.reindex([
+    "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"
+])
+
+print("\nLiquid Market Comparison")
+print(liquid_comparison.round(4))
+
+# Check 80% prediction interval coverage
+history = pd.read_csv("market_backtest_rows.csv")
+history["target_date"] = pd.to_datetime(history["target_date"])
+
+history = history[history["ticker"].str.contains("TSAW")]
+
+history = history.drop_duplicates(
+    subset=["target_date", "days_known"]
+).copy()
+
+history["error"] = history["actual"] - history["forecast"]
+
+coverage = []
+
+for _, row in market.iterrows():
+
+    past_errors = history.loc[
+        (history["target_date"] < row["target_date"]) &
+        (history["days_known"] == row["days_known"]),
+        "error"
+    ].dropna()
+
+    if len(past_errors) < 20:
+        continue
+
+    lower = row["forecast"] + past_errors.quantile(0.10)
+    upper = row["forecast"] + past_errors.quantile(0.90)
+
+    coverage.append({
+        "days_known": row["days_known"],
+        "covered": lower <= row["actual"] <= upper
+    })
+
+coverage_df = pd.DataFrame(coverage)
+
+print("\n80% Prediction Interval Coverage")
+print(coverage_df.groupby("days_known")["covered"].mean())
+
+# Convert passenger forecasts into probabilities
+def calculate_probability(forecast, threshold,
+                          historical_errors, weekly=True):
+
+    errors = np.asarray(historical_errors, dtype=float)
+    errors = errors[np.isfinite(errors)]
+
+    if len(errors) == 0:
+        raise ValueError("No historical errors available")
+
+    possible_outcomes = forecast + errors
+
+    if weekly:
+        probability_yes = np.mean(possible_outcomes > threshold)
+    else:
+        probability_yes = np.mean(possible_outcomes >= threshold)
+
+    probability_no = 1 - probability_yes
+
+    return probability_yes, probability_no
+
+# Test the probability function
+test_errors = np.array([
+    -100000, -70000, -30000, -10000, 0,
+    10000, 20000, 40000, 60000, 80000
+])
+
+p_yes, p_no = calculate_probability(
+    forecast=2650000,
+    threshold=2600000,
+    historical_errors=test_errors
+)
+
+print("\nProbability Function Test")
+print("YES:", p_yes)
+print("NO:", p_no)
+
+# Evaluate the daily baseline model
+features = pd.read_csv("features.csv")
+
+daily = features[features["split"] == "validation"].copy()
+
+daily["baseline_prediction"] = daily["lag_364"]
+daily["error"] = daily["count"] - daily["baseline_prediction"]
+
+print("\nDaily Baseline Evaluation")
+print("MAE:", round(np.mean(np.abs(daily["error"])), 2))
+print("RMSE:", round(np.sqrt(np.mean(daily["error"]**2)), 2))
+print("Bias:", round(np.mean(daily["error"]), 2))
+
+# Reusable function for comparing models
+def evaluate_model(actual, predicted):
+
+    errors = np.asarray(actual) - np.asarray(predicted)
+
+    return {
+        "MAE": np.mean(np.abs(errors)),
+        "RMSE": np.sqrt(np.mean(errors**2)),
+        "Bias": np.mean(errors)
+    }
+
+print("\nBaseline Function Test")
+print(evaluate_model(
+    daily["count"],
+    daily["baseline_prediction"]
+))

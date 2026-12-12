@@ -1,0 +1,56 @@
+﻿Baseline Model Evaluation
+MAE: 41070.23
+RMSE: 57555.94
+Bias: -3774.73
+
+Model Accuracy by Days Known
+                 MAE      RMSE      Bias
+days_known                              
+0           54004.96  73245.14   3817.12
+1           48571.69  69255.38 -13442.75
+2           44854.00  68617.00  -3711.57
+3           39940.80  55298.82  11175.55
+4           22727.69  30077.74   6093.10
+
+Brier Score Comparison
+           model_brier  market_brier
+entry_day                           
+Mon             0.0407        0.0526
+Tue             0.0347        0.0405
+Wed             0.0291        0.0328
+Thu             0.0254        0.0331
+Fri             0.0161        0.0229
+Sat             0.0161        0.0186
+Sun             0.0160        0.0240
+
+Liquid Market Comparison
+           Model_Brier  Market_Brier  Contracts
+entry_day                                      
+Mon             0.0408        0.0308        489
+Tue             0.0366        0.0245        609
+Wed             0.0336        0.0237        669
+Thu             0.0307        0.0224        630
+Fri             0.0207        0.0176        653
+Sat             0.0201        0.0159        689
+Sun             0.0204        0.0152        670
+
+80% Prediction Interval Coverage
+days_known
+0    0.725490
+1    0.823529
+2    0.862745
+3    0.843137
+4    0.901961
+Name: covered, dtype: float64
+
+Probability Function Test
+YES: 0.8
+NO: 0.19999999999999996
+
+Daily Baseline Evaluation
+MAE: 81593.08
+RMSE: 125334.49
+Bias: 12675.81
+
+Baseline Function Test
+{'MAE': np.float64(81593.07692307692), 'RMSE': np.float64(125334.49173393291), 'Bias': np.float64(12675.807692307691)}
