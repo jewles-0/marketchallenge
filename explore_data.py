@@ -60,12 +60,15 @@ for ax, holiday, flag in zip(
     ["Thanksgiving", "Christmas"],
     ["is_thanksgiving", "is_christmas"],
 ):
-    holiday_dates = holiday_data.loc[holiday_data[flag] == 1, ["year", "date"]]
-    holiday_dates = holiday_dates.rename(columns={"date": "holiday_date"})
-
-    aligned = holiday_data.merge(holiday_dates, on="year", validate="many_to_one")
-    aligned["days_from_holiday"] = (aligned["date"] - aligned["holiday_date"]).dt.days
-    window = aligned.loc[aligned["days_from_holiday"].between(-7, 7)]
+    # Line up each holiday by distance from the holiday date, using the full table so that
+    # days in early January (after Christmas) are not dropped by a calendar-year filter.
+    frames = []
+    for holiday_date in holiday_data.loc[holiday_data[flag] == 1, "date"]:
+        nearby = df.loc[(df["date"] - holiday_date).dt.days.between(-7, 7)].copy()
+        nearby["days_from_holiday"] = (nearby["date"] - holiday_date).dt.days
+        nearby["year"] = holiday_date.year
+        frames.append(nearby)
+    window = pd.concat(frames)
 
     counts = window.pivot(index="days_from_holiday", columns="year", values="count")
     (counts / 1_000_000).plot(ax=ax, marker="o", markersize=3)

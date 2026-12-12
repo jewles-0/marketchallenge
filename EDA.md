@@ -17,6 +17,7 @@
 ![Daily TSA screenings around Thanksgiving and Christmas, 2023–2025](figures/holiday_travel.png)
 
 - In 2023–2025, Thanksgiving Day had 37–39% fewer screenings than the Thursday one week earlier. By the Sunday after Thanksgiving, screenings reached 2.91–3.13 million. The holiday-day dip and the following Sunday’s rebound are useful to distinguish when forecasting Thanksgiving week.
+- Thanksgiving 2026 (outside the chart, in the test period) dipped further: 1,394,436 screenings, 46.6% below the Thursday before. News reports mention rain and wind in the Northeast on Thanksgiving Day and an FAA outage. The Sunday after still reached 3,043,874, close to prior years.
 - Christmas Day had 13–22% fewer screenings than the same weekday one week earlier. The size of the dip varied by year, with the largest decline in 2025.
 
 ## Ten largest changes from the same weekday one week earlier
@@ -39,3 +40,10 @@ We ranked dates by the absolute difference between the daily screening count and
 - Seven of the ten largest changes involved Thanksgiving on one side of the comparison. This matters when interpreting `lag_7`: a holiday can affect both its own forecast and the forecast seven days later, when the holiday count becomes the predictor.
 
 Weather source: [Associated Press coverage of the January 25 winter storm and flight cancellations](https://apnews.com/article/871ea9cf98ec399bce4dccf0cffa2c01).
+
+## What this means for the models
+
+- **Flag holiday-affected `lag_7` values.** In the week after a holiday, `lag_7` is the holiday's own low or high count. That misleads the model, as in 7 of the 10 largest changes above. Add a flag for when `date − 7` is within a holiday window, or lean on `prior_4_same_weekday_mean` and `lag_364` for those rows.
+- **Treat Christmas by weekday.** The Christmas dip and the days around it vary by year because Christmas falls on a different weekday each year. Combine `near_christmas` with `day_of_week` rather than using one Christmas effect.
+- **Expect weather and outage shocks.** Single-day drops like January 25, 2026 can't be predicted from these features. They show up as large errors, which is one reason probabilities need wide enough tails.
+- **Growth is turning up into December.** `yoy_ratio_28` moved from below 1 to slightly above 1. Models that average growth over a longer past window may under-forecast this month.
