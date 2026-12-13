@@ -264,3 +264,45 @@ blend_results = blend.groupby("entry_day")[
 
 print("\nBlended Probability Comparison")
 print(blend_results.round(4))
+
+# Evaluate Vera's models
+vera = pd.read_csv("person6_daily_predictions.csv")
+vera = vera[vera["split"] == "validation"]
+
+vera_wide = vera.pivot(
+    index="date",
+    columns="model",
+    values="predicted_count"
+).reset_index()
+
+all_models = matched.merge(
+    vera_wide, on="date", validate="one_to_one"
+)
+
+models = {
+    "Original Baseline": "baseline_prediction",
+    "Kaitlyn Regression": "predicted_count",
+    "Combined": "combined_prediction",
+    "Vera Reference": "ref364",
+    "Vera Prior4": "prior4",
+    "Vera Growth Median": "growth_median",
+    "Vera Growth Regression": "growth_reg"
+}
+
+all_models = all_models.dropna(
+    subset=["count"] + list(models.values())
+)
+
+full_comparison = pd.DataFrame({
+    name: evaluate_model(all_models["count"], all_models[column])
+    for name, column in models.items()
+}).T
+
+print("\nFull Model Comparison")
+print(full_comparison.sort_values("MAE").round(2))
+print("Matched dates:", len(all_models))
+
+# Export model comparison results
+full_comparison.sort_values("MAE").round(2).to_csv(
+    "lynna_model_comparison.csv"
+)
