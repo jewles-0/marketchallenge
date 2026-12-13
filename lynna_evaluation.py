@@ -306,3 +306,146 @@ print("Matched dates:", len(all_models))
 full_comparison.sort_values("MAE").round(2).to_csv(
     "lynna_model_comparison.csv"
 )
+
+# Evaluate Vera's weekly market probabilities
+weekly = pd.read_csv("weekly_market_rows.csv")
+
+weekly = weekly[weekly["week_ending"].between(
+    "2024-12-30", "2025-12-28"
+)].copy()
+
+# Apply the team's liquidity criteria
+weekly = weekly[
+    (weekly["yes_bid"] > 0) &
+    (weekly["yes_bid"] < weekly["yes_ask"]) &
+    (weekly["yes_ask"] <= 1) &
+    (weekly["yes_ask"] - weekly["yes_bid"] <= 0.10)
+].copy()
+
+probability_columns = [
+    "ref364", "prior4", "growth_median",
+    "growth_reg", "market_prob"
+]
+
+weekly = weekly.dropna(
+    subset=probability_columns + ["outcome"]
+)
+
+for model in probability_columns:
+    weekly[model + "_brier"] = (
+        weekly[model] - weekly["outcome"]
+    ) ** 2
+
+weekly_brier = weekly.groupby("entry_day")[
+    [m + "_brier" for m in probability_columns]
+].mean()
+
+weekly_brier.index = ["Mon", "Tue", "Wed",
+                      "Thu", "Fri", "Sat", "Sun"]
+
+print("\nVera Weekly Brier Comparison")
+print(weekly_brier.round(4).to_string())
+
+# Match weekly contracts across both models
+weekly_match = weekly.copy()
+
+weekly_match["entry_day"] = weekly_match["entry_day"].map({
+    0: "Mon", 1: "Tue", 2: "Wed",
+    3: "Thu", 4: "Fri", 5: "Sat", 6: "Sun"
+})
+
+common_contracts = liquid.merge(
+    weekly_match,
+    on=["ticker", "entry_day"],
+    suffixes=("_original", "_vera"),
+    validate="one_to_one"
+)
+
+print("\nMatching Weekly Contracts")
+print(common_contracts.groupby("entry_day").size())
+print("Total:", len(common_contracts))
+
+# Verify matching outcomes and market prices
+print("\nMarket Data Consistency Check")
+
+print("Outcome mismatches:", (
+    common_contracts["outcome_original"] !=
+    common_contracts["outcome_vera"]
+).sum())
+
+print("Price mismatches:", (
+    ~np.isclose(
+        common_contracts["market_mid"],
+        common_contracts["market_prob"]
+    )
+).sum())
+
+print("Threshold mismatches:", (
+    common_contracts["threshold_original"] !=
+    common_contracts["threshold_vera"]
+).sum())
+
+# Compare models on identical market observations
+fair_comparison = common_contracts.groupby("entry_day").agg(
+    Original_Model=("model_brier", "mean"),
+    Vera_Model=("growth_reg_brier", "mean"),
+    Kalshi=("market_brier", "mean"),
+    Contracts=("ticker", "count")
+)
+
+fair_comparison = fair_comparison.reindex([
+    "Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"
+])
+
+print("\nMatched Weekly Model Comparison")
+print(fair_comparison.round(4))
+
+# Verify matching forecast horizons
+print("\nForecast Consistency Check")
+
+print("Date mismatches:", (
+    pd.to_datetime(common_contracts["target_date"]) !=
+    pd.to_datetime(common_contracts["week_ending"])
+).sum())
+
+print("Days known mismatches:", (
+    common_contracts["days_known_original"] !=
+    common_contracts["days_known_vera"]
+).sum())
+
+# Overall weekly Brier score comparison
+overall_brier = common_contracts[
+    ["model_brier", "growth_reg_brier", "market_brier"]
+].mean()
+
+overall_brier.index = [
+    "Original Model",
+    "Vera Growth Regression",
+    "Kalshi"
+]
+
+print("\nOverall Weekly Brier Scores")
+print(overall_brier.round(5))
+
+improvement = (
+    1 - overall_brier["Vera Growth Regression"]
+    / overall_brier["Kalshi"]
+) * 100
+
+print("Brier Improvement:", round(improvement, 2), "%")
+
+# Check validation sample coverage
+print("\nValidation Sample Details")
+print("Unique contracts:", common_contracts["ticker"].nunique())
+print("Unique weeks:", common_contracts["week_ending"].nunique())
+print("First week:", common_contracts["week_ending"].min())
+print("Last week:", common_contracts["week_ending"].max())
+
+# Export weekly comparison results
+fair_comparison.round(5).to_csv(
+    "lynna_weekly_comparison.csv"
+)
+
+overall_brier.round(5).to_csv(
+    "lynna_overall_brier.csv"
+)

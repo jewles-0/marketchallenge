@@ -88,3 +88,58 @@ Vera Growth Median       83969.55  126074.72  -5008.08
 Kaitlyn Regression      101759.56  131595.60 -54752.14
 Vera Prior4             160562.60  216195.60    636.11
 Matched dates: 364
+
+Vera Weekly Brier Comparison
+     ref364_brier  prior4_brier  growth_median_brier  growth_reg_brier  market_prob_brier
+Mon        0.0238        0.0594               0.0196            0.0185             0.0263
+Tue        0.0248        0.0575               0.0189            0.0186             0.0191
+Wed        0.0201        0.0527               0.0181            0.0178             0.0185
+Thu        0.0201        0.0466               0.0185            0.0157             0.0165
+Fri        0.0193        0.0407               0.0157            0.0131             0.0148
+Sat        0.0187        0.0415               0.0139            0.0115             0.0141
+Sun        0.0194        0.0431               0.0149            0.0137             0.0125
+
+Matching Weekly Contracts
+entry_day
+Fri    418
+Mon    305
+Sat    456
+Sun    436
+Thu    414
+Tue    388
+Wed    425
+dtype: int64
+Total: 2842
+
+Market Data Consistency Check
+Outcome mismatches: 0
+Price mismatches: 0
+Threshold mismatches: 0
+
+Matched Weekly Model Comparison
+           Original_Model  Vera_Model  Kalshi  Contracts
+entry_day                                               
+Mon                0.0268      0.0185  0.0263        305
+Tue                0.0231      0.0186  0.0191        388
+Wed                0.0231      0.0178  0.0185        425
+Thu                0.0231      0.0157  0.0165        414
+Fri                0.0157      0.0131  0.0148        418
+Sat                0.0163      0.0115  0.0141        456
+Sun                0.0161      0.0137  0.0125        436
+
+Forecast Consistency Check
+Date mismatches: 0
+Days known mismatches: 0
+
+Overall Weekly Brier Scores
+Original Model            0.02024
+Vera Growth Regression    0.01534
+Kalshi                    0.01698
+dtype: float64
+Brier Improvement: 9.64 %
+
+Validation Sample Details
+Unique contracts: 503
+Unique weeks: 31
+First week: 2025-05-25
+Last week: 2025-12-28
