@@ -1,0 +1,1 @@
+ticker,event_id,target_date,threshold,strike_type,eligible,quote_at,open_at,close_at,expected_settle_at,yes_bid,yes_ask,no_ask,yes_entry,no_entry,model_yes,model_at
