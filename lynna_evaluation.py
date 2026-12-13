@@ -198,3 +198,69 @@ print(evaluate_model(
     daily["count"],
     daily["baseline_prediction"]
 ))
+
+# Evaluate Kaitlyn's regression model
+regression = pd.read_csv("regression_predictions.csv")
+
+regression = regression[
+    regression["split"] == "validation"
+].copy()
+
+# Match both models on the same dates
+matched = daily.merge(
+    regression[["date", "predicted_count"]],
+    on="date",
+    validate="one_to_one"
+)
+
+matched = matched.dropna(subset=[
+    "count", "baseline_prediction", "predicted_count"
+])
+
+model_results = pd.DataFrame({
+    "Baseline": evaluate_model(
+        matched["count"],
+        matched["baseline_prediction"]
+    ),
+    "Regression": evaluate_model(
+        matched["count"],
+        matched["predicted_count"]
+    )
+}).T
+
+print("\nBaseline vs Regression")
+print(model_results.round(2))
+print("Matched dates:", len(matched))
+
+# Compare a combined model
+matched["combined_prediction"] = (
+    matched["baseline_prediction"] +
+    matched["predicted_count"]
+) / 2
+
+model_results.loc["Combined"] = evaluate_model(
+    matched["count"],
+    matched["combined_prediction"]
+)
+
+print("\nUpdated Model Comparison")
+print(model_results.round(2))
+
+# Blend model and market probabilities
+blend = liquid.copy()
+
+blend["blended_prob"] = (
+    0.20 * blend["model_prob"] +
+    0.80 * blend["market_mid"]
+)
+
+blend["blended_brier"] = (
+    blend["blended_prob"] - blend["outcome"]
+) ** 2
+
+blend_results = blend.groupby("entry_day")[
+    ["model_brier", "market_brier", "blended_brier"]
+].mean()
+
+print("\nBlended Probability Comparison")
+print(blend_results.round(4))

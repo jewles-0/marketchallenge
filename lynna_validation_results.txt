@@ -54,3 +54,26 @@ Bias: 12675.81
 
 Baseline Function Test
 {'MAE': np.float64(81593.07692307692), 'RMSE': np.float64(125334.49173393291), 'Bias': np.float64(12675.807692307691)}
+
+Baseline vs Regression
+                  MAE       RMSE      Bias
+Baseline     81593.08  125334.49  12675.81
+Regression  101759.56  131595.60 -54752.14
+Matched dates: 364
+
+Updated Model Comparison
+                  MAE       RMSE      Bias
+Baseline     81593.08  125334.49  12675.81
+Regression  101759.56  131595.60 -54752.14
+Combined     83347.89  115290.68 -21038.16
+
+Blended Probability Comparison
+           model_brier  market_brier  blended_brier
+entry_day                                          
+Fri             0.0207        0.0176         0.0174
+Mon             0.0408        0.0308         0.0315
+Sat             0.0201        0.0159         0.0159
+Sun             0.0204        0.0152         0.0155
+Thu             0.0307        0.0224         0.0223
+Tue             0.0366        0.0245         0.0257
+Wed             0.0336        0.0237         0.0242
