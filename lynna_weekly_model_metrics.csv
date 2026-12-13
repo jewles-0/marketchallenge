@@ -1,0 +1,71 @@
+model,days_known,MAE,RMSE,Bias,Observations
+Combined,0,43461.89,58642.82,-21038.16,52
+Combined,1,38973.27,52161.28,-21007.77,52
+Combined,2,36381.14,49677.96,-12375.42,52
+Combined,3,30771.12,41747.69,-3617.74,52
+Combined,4,24945.53,31781.68,-5315.75,52
+Eva Adaptive Baseline,0,39741.15,56468.5,-5008.08,52
+Eva Adaptive Baseline,1,35925.58,49675.4,-8135.16,52
+Eva Adaptive Baseline,2,35155.17,48496.88,-607.01,52
+Eva Adaptive Baseline,3,32925.51,44470.23,6154.32,52
+Eva Adaptive Baseline,4,24135.16,31234.55,1960.44,52
+Eva Adaptive Ridge,0,47952.19,65567.07,-7126.36,52
+Eva Adaptive Ridge,1,44079.72,58447.0,-5837.57,52
+Eva Adaptive Ridge,2,41450.32,55817.09,-4064.43,52
+Eva Adaptive Ridge,3,35938.66,47443.75,-884.25,52
+Eva Adaptive Ridge,4,29690.08,38091.71,-3188.46,52
+Eva Adaptive XGBoost,0,42253.62,59990.96,-11080.99,52
+Eva Adaptive XGBoost,1,40074.59,54339.93,-13194.2,52
+Eva Adaptive XGBoost,2,36901.76,52034.1,-6551.91,52
+Eva Adaptive XGBoost,3,32006.74,44720.98,-360.55,52
+Eva Adaptive XGBoost,4,24283.61,32885.57,-2231.86,52
+Eva Equal Weight Ensemble,0,39036.11,54290.35,-1843.85,52
+Eva Equal Weight Ensemble,1,35322.63,48508.13,-4118.79,52
+Eva Equal Weight Ensemble,2,35396.01,48102.15,434.01,52
+Eva Equal Weight Ensemble,3,31761.45,42222.82,5049.16,52
+Eva Equal Weight Ensemble,4,24732.56,31152.59,1322.33,52
+Eva Optimized Ensemble,0,38732.44,52672.34,4754.94,52
+Eva Optimized Ensemble,1,34363.45,46260.76,1670.22,52
+Eva Optimized Ensemble,2,35037.34,46927.67,5525.26,52
+Eva Optimized Ensemble,3,32015.59,42174.5,9481.67,52
+Eva Optimized Ensemble,4,24818.39,30880.97,4357.0,52
+Eva Original XGBoost,0,86008.34,103586.04,-64288.94,52
+Eva Original XGBoost,1,76808.36,93830.99,-59494.19,52
+Eva Original XGBoost,2,60854.67,78240.64,-43127.94,52
+Eva Original XGBoost,3,47335.5,61239.07,-27997.67,52
+Eva Original XGBoost,4,38824.04,48744.54,-24697.96,52
+Kaitlyn Regression,0,67782.19,82592.15,-54752.14,52
+Kaitlyn Regression,1,58763.33,73073.03,-48690.95,52
+Kaitlyn Regression,2,49178.29,64772.58,-36669.21,52
+Kaitlyn Regression,3,38809.34,50752.4,-23627.77,52
+Kaitlyn Regression,4,31700.24,41178.02,-20018.81,52
+Original Baseline,0,41800.04,56678.3,12675.81,52
+Original Baseline,1,34976.1,47713.9,6675.41,52
+Original Baseline,2,35672.99,49653.49,11918.38,52
+Original Baseline,3,34657.03,47545.81,16392.29,52
+Original Baseline,4,25281.14,33320.25,9387.31,52
+Three Model Ensemble,0,42720.92,59603.97,-23184.17,52
+Three Model Ensemble,1,38720.08,53910.42,-22922.27,52
+Three Model Ensemble,2,35776.77,50416.89,-14252.38,52
+Three Model Ensemble,3,30186.74,41335.27,-5316.11,52
+Three Model Ensemble,4,23931.99,30814.38,-6347.06,52
+Vera Growth Median,0,39741.15,56468.5,-5008.08,52
+Vera Growth Median,1,35925.58,49675.4,-8135.16,52
+Vera Growth Median,2,35155.17,48496.88,-607.01,52
+Vera Growth Median,3,32925.51,44470.23,6154.32,52
+Vera Growth Median,4,24135.16,31234.55,1960.44,52
+Vera Growth Regression,0,38073.49,54715.99,-3719.39,52
+Vera Growth Regression,1,34648.85,48333.89,-6881.65,52
+Vera Growth Regression,2,34099.17,47246.16,463.98,52
+Vera Growth Regression,3,30648.1,41622.45,8040.0,52
+Vera Growth Regression,4,22063.28,29041.42,3209.5,52
+Vera Prior4,0,123017.91,156478.51,636.11,52
+Vera Prior4,1,110085.22,138913.08,234.65,52
+Vera Prior4,2,93804.36,120379.9,-1598.6,52
+Vera Prior4,3,77721.03,99916.22,-1996.28,52
+Vera Prior4,4,66149.33,81093.25,-96.09,52
+Vera Reference,0,41800.04,56678.3,12675.81,52
+Vera Reference,1,34976.1,47713.9,6675.41,52
+Vera Reference,2,35672.99,49653.49,11918.38,52
+Vera Reference,3,34657.03,47545.81,16392.29,52
+Vera Reference,4,25281.14,33320.25,9387.31,52

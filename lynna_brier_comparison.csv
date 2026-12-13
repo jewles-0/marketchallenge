@@ -1,0 +1,15 @@
+model,Model_Brier,Kalshi_Brier,Observations,Improvement_Pct
+Vera Growth Regression,0.01497,0.01698,2842,11.85249
+Eva Adaptive Baseline,0.01668,0.01698,2842,1.74957
+Vera Growth Median,0.01668,0.01698,2842,1.74957
+Three Model Ensemble,0.01743,0.01698,2842,-2.67696
+Eva Adaptive XGBoost,0.01904,0.01698,2842,-12.14135
+Eva Equal Weight Ensemble,0.01914,0.01698,2842,-12.71587
+Eva Optimized Ensemble,0.01919,0.01698,2842,-13.02118
+Combined,0.01977,0.01698,2842,-16.47742
+Vera Reference,0.02046,0.01698,2842,-20.49498
+Original Baseline,0.02046,0.01698,2842,-20.49498
+Eva Adaptive Ridge,0.0225,0.01698,2842,-32.52828
+Kaitlyn Regression,0.02339,0.01698,2842,-37.77226
+Eva Original XGBoost,0.03028,0.01698,2842,-78.36032
+Vera Prior4,0.04759,0.01698,2842,-180.28457
