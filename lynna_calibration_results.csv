@@ -1,0 +1,71 @@
+model,days_known,Coverage,Observations
+Combined,0,0.8438,32
+Combined,1,0.8438,32
+Combined,2,0.875,32
+Combined,3,0.8438,32
+Combined,4,0.8125,32
+Eva Adaptive Baseline,0,0.7812,32
+Eva Adaptive Baseline,1,0.8125,32
+Eva Adaptive Baseline,2,0.8125,32
+Eva Adaptive Baseline,3,0.8125,32
+Eva Adaptive Baseline,4,0.7812,32
+Eva Adaptive Ridge,0,0.8125,32
+Eva Adaptive Ridge,1,0.8125,32
+Eva Adaptive Ridge,2,0.7188,32
+Eva Adaptive Ridge,3,0.7188,32
+Eva Adaptive Ridge,4,0.5625,32
+Eva Adaptive XGBoost,0,0.7812,32
+Eva Adaptive XGBoost,1,0.8125,32
+Eva Adaptive XGBoost,2,0.7188,32
+Eva Adaptive XGBoost,3,0.7188,32
+Eva Adaptive XGBoost,4,0.7812,32
+Eva Equal Weight Ensemble,0,0.7812,32
+Eva Equal Weight Ensemble,1,0.75,32
+Eva Equal Weight Ensemble,2,0.8438,32
+Eva Equal Weight Ensemble,3,0.75,32
+Eva Equal Weight Ensemble,4,0.8125,32
+Eva Optimized Ensemble,0,0.875,32
+Eva Optimized Ensemble,1,0.8438,32
+Eva Optimized Ensemble,2,0.8438,32
+Eva Optimized Ensemble,3,0.7812,32
+Eva Optimized Ensemble,4,0.7812,32
+Eva Original XGBoost,0,0.6562,32
+Eva Original XGBoost,1,0.5938,32
+Eva Original XGBoost,2,0.6875,32
+Eva Original XGBoost,3,0.75,32
+Eva Original XGBoost,4,0.5938,32
+Kaitlyn Regression,0,0.7812,32
+Kaitlyn Regression,1,0.75,32
+Kaitlyn Regression,2,0.7812,32
+Kaitlyn Regression,3,0.75,32
+Kaitlyn Regression,4,0.75,32
+Original Baseline,0,0.8438,32
+Original Baseline,1,0.8438,32
+Original Baseline,2,0.7812,32
+Original Baseline,3,0.7812,32
+Original Baseline,4,0.8125,32
+Three Model Ensemble,0,0.8438,32
+Three Model Ensemble,1,0.8125,32
+Three Model Ensemble,2,0.8125,32
+Three Model Ensemble,3,0.8125,32
+Three Model Ensemble,4,0.8125,32
+Vera Growth Median,0,0.7812,32
+Vera Growth Median,1,0.8125,32
+Vera Growth Median,2,0.8125,32
+Vera Growth Median,3,0.8125,32
+Vera Growth Median,4,0.7812,32
+Vera Growth Regression,0,0.8125,32
+Vera Growth Regression,1,0.8125,32
+Vera Growth Regression,2,0.8125,32
+Vera Growth Regression,3,0.8438,32
+Vera Growth Regression,4,0.8125,32
+Vera Prior4,0,0.75,32
+Vera Prior4,1,0.8125,32
+Vera Prior4,2,0.8125,32
+Vera Prior4,3,0.8438,32
+Vera Prior4,4,0.7188,32
+Vera Reference,0,0.8438,32
+Vera Reference,1,0.8438,32
+Vera Reference,2,0.7812,32
+Vera Reference,3,0.7812,32
+Vera Reference,4,0.8125,32

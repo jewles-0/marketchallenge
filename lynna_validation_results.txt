@@ -1,0 +1,145 @@
+﻿Baseline Model Evaluation
+MAE: 41070.23
+RMSE: 57555.94
+Bias: -3774.73
+
+Model Accuracy by Days Known
+                 MAE      RMSE      Bias
+days_known                              
+0           54004.96  73245.14   3817.12
+1           48571.69  69255.38 -13442.75
+2           44854.00  68617.00  -3711.57
+3           39940.80  55298.82  11175.55
+4           22727.69  30077.74   6093.10
+
+Brier Score Comparison
+           model_brier  market_brier
+entry_day                           
+Mon             0.0407        0.0526
+Tue             0.0347        0.0405
+Wed             0.0291        0.0328
+Thu             0.0254        0.0331
+Fri             0.0161        0.0229
+Sat             0.0161        0.0186
+Sun             0.0160        0.0240
+
+Liquid Market Comparison
+           Model_Brier  Market_Brier  Contracts
+entry_day                                      
+Mon             0.0408        0.0308        489
+Tue             0.0366        0.0245        609
+Wed             0.0336        0.0237        669
+Thu             0.0307        0.0224        630
+Fri             0.0207        0.0176        653
+Sat             0.0201        0.0159        689
+Sun             0.0204        0.0152        670
+
+80% Prediction Interval Coverage
+days_known
+0    0.725490
+1    0.823529
+2    0.862745
+3    0.843137
+4    0.901961
+Name: covered, dtype: float64
+
+Probability Function Test
+YES: 0.8
+NO: 0.19999999999999996
+
+Daily Baseline Evaluation
+MAE: 81593.08
+RMSE: 125334.49
+Bias: 12675.81
+
+Baseline Function Test
+{'MAE': np.float64(81593.07692307692), 'RMSE': np.float64(125334.49173393291), 'Bias': np.float64(12675.807692307691)}
+
+Baseline vs Regression
+                  MAE       RMSE      Bias
+Baseline     81593.08  125334.49  12675.81
+Regression  101759.56  131595.60 -54752.14
+Matched dates: 364
+
+Updated Model Comparison
+                  MAE       RMSE      Bias
+Baseline     81593.08  125334.49  12675.81
+Regression  101759.56  131595.60 -54752.14
+Combined     83347.89  115290.68 -21038.16
+
+Blended Probability Comparison
+           model_brier  market_brier  blended_brier
+entry_day                                          
+Fri             0.0207        0.0176         0.0174
+Mon             0.0408        0.0308         0.0315
+Sat             0.0201        0.0159         0.0159
+Sun             0.0204        0.0152         0.0155
+Thu             0.0307        0.0224         0.0223
+Tue             0.0366        0.0245         0.0257
+Wed             0.0336        0.0237         0.0242
+
+Full Model Comparison
+                              MAE       RMSE      Bias
+Vera Growth Regression   79193.40  114048.99  -3719.39
+Original Baseline        81593.08  125334.49  12675.81
+Vera Reference           81593.08  125334.49  12675.81
+Combined                 83347.89  115290.68 -21038.16
+Vera Growth Median       83969.55  126074.72  -5008.08
+Kaitlyn Regression      101759.56  131595.60 -54752.14
+Vera Prior4             160562.60  216195.60    636.11
+Matched dates: 364
+
+Vera Weekly Brier Comparison
+     ref364_brier  prior4_brier  growth_median_brier  growth_reg_brier  market_prob_brier
+Mon        0.0238        0.0594               0.0196            0.0185             0.0263
+Tue        0.0248        0.0575               0.0189            0.0186             0.0191
+Wed        0.0201        0.0527               0.0181            0.0178             0.0185
+Thu        0.0201        0.0466               0.0185            0.0157             0.0165
+Fri        0.0193        0.0407               0.0157            0.0131             0.0148
+Sat        0.0187        0.0415               0.0139            0.0115             0.0141
+Sun        0.0194        0.0431               0.0149            0.0137             0.0125
+
+Matching Weekly Contracts
+entry_day
+Fri    418
+Mon    305
+Sat    456
+Sun    436
+Thu    414
+Tue    388
+Wed    425
+dtype: int64
+Total: 2842
+
+Market Data Consistency Check
+Outcome mismatches: 0
+Price mismatches: 0
+Threshold mismatches: 0
+
+Matched Weekly Model Comparison
+           Original_Model  Vera_Model  Kalshi  Contracts
+entry_day                                               
+Mon                0.0268      0.0185  0.0263        305
+Tue                0.0231      0.0186  0.0191        388
+Wed                0.0231      0.0178  0.0185        425
+Thu                0.0231      0.0157  0.0165        414
+Fri                0.0157      0.0131  0.0148        418
+Sat                0.0163      0.0115  0.0141        456
+Sun                0.0161      0.0137  0.0125        436
+
+Forecast Consistency Check
+Date mismatches: 0
+Days known mismatches: 0
+
+Overall Weekly Brier Scores
+Original Model            0.02024
+Vera Growth Regression    0.01534
+Kalshi                    0.01698
+dtype: float64
+Brier Improvement: 9.64 %
+
+Validation Sample Details
+Unique contracts: 503
+Unique weeks: 31
+First week: 2025-05-25
+Last week: 2025-12-28

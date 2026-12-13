@@ -1,0 +1,3 @@
+Split,MAE,RMSE,Bias,Observations
+validation,77068.54,113181.88,4754.94,364
+test,81749.21,130246.66,-14607.86,343
