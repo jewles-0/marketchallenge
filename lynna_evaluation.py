@@ -1121,3 +1121,94 @@ final_results.round(5).to_csv(
 
 print("\nFinal Evaluation Summary")
 print(final_results.round(5).to_string(index=False))
+
+from pathlib import Path
+
+# Candidate inputs, without market prices
+candidate_file = Path("candidate_inputs.csv")
+
+columns = [
+    "ticker", "type", "exact_rule", "target_date",
+    "threshold", "as_of_et", "data_through",
+    "forecast", "days_known", "model"
+]
+
+if not candidate_file.exists():
+    pd.DataFrame(columns=columns).to_csv(
+        candidate_file, index=False
+    )
+
+candidates = pd.read_csv(candidate_file)
+probability_results = []
+
+for _, row in candidates.iterrows():
+    target = pd.Timestamp(row["target_date"]).normalize()
+    cutoff = pd.Timestamp(row["as_of_et"])
+    published = pd.Timestamp(row["data_through"]).normalize()
+
+    if published < target - pd.Timedelta(days=7):
+        raise ValueError("Forecast inputs need updating")
+
+    if row["type"] == "weekly":
+        if row["model"] != weekly_model_choice:
+            raise ValueError("Incorrect weekly model")
+
+        errors = test_errors.loc[
+            (test_errors["week_ending"] <= published)
+            & (test_errors["week_ending"] < target)
+            & (test_errors["days_known"] == row["days_known"]),
+            "error"
+        ].dropna().to_numpy()
+
+        simulations = row["forecast"] + errors
+        wins = simulations > row["threshold"]
+
+    elif row["type"] == "daily":
+        if row["model"] != daily_model_choice:
+            raise ValueError("Incorrect daily model")
+
+        errors = daily_selected.loc[
+            (daily_selected["date"] <= published)
+            & (daily_selected["date"] <=
+               target - pd.Timedelta(days=8)),
+            "error"
+        ].dropna().to_numpy()
+
+        simulations = row["forecast"] + errors
+        wins = simulations >= row["threshold"]
+
+    else:
+        raise ValueError("Unknown contract type")
+
+    if len(errors) < 20:
+        raise ValueError("Insufficient historical errors")
+
+    p_yes = float(np.mean(wins))
+
+    probability_results.append({
+        **row.to_dict(),
+        "p_yes": p_yes,
+        "p_no": 1 - p_yes,
+        "error_sample_size": len(errors),
+        "historical_MAE": np.abs(errors).mean(),
+        "lower_80": np.quantile(simulations, 0.10),
+        "upper_80": np.quantile(simulations, 0.90)
+    })
+
+if probability_results:
+    stamp = pd.Timestamp.now(tz="UTC").strftime(
+        "%Y%m%d_%H%M%S"
+    )
+
+    folder = Path("frozen_probabilities") / stamp
+    folder.mkdir(parents=True, exist_ok=False)
+
+    pd.DataFrame(probability_results).to_csv(
+        folder / "probabilities.csv", index=False
+    )
+
+    print("Frozen probabilities saved:", folder)
+
+else:
+    print("\nProbability generator ready.")
+    print("Waiting for verified candidate inputs.")
