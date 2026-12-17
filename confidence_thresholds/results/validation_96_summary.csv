@@ -1,0 +1,5 @@
+sample,sample_type,total_events,selected_events,correct_selections,incorrect_selections,observed_win_rate,mean_midpoint_confidence,midpoint_brier,rounded_100_brier,expected_midpoint_brier,expected_rounded_100_brier
+2025 weekly validation,Validation,51,46,46,0,1.0,0.9727173913043478,0.0007744565217391,0.0,0.026508152173913,0.0272826086956522
+2026 weekly evaluation,Evaluation,49,43,43,0,1.0,0.9739534883720932,0.0007174418604651,0.0,0.0253290697674418,0.026046511627907
+Combined weekly sample,Combined,100,89,89,0,1.0,0.973314606741573,0.0007469101123595269,0.0,0.02593848314606736,0.02668539325842699
+2026 daily exploratory,Exploratory,63,10,10,0,1.0,0.9715,0.0008225,0.0,0.0276775,0.0285
