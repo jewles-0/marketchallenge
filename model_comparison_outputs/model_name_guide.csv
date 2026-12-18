@@ -1,0 +1,10 @@
+repository_name,generic_method_name,method_family,definition
+Seasonal baseline,Seasonal naïve baseline,Baseline forecasting,"Uses the passenger count from 364 days earlier, preserving the weekday."
+Adaptive baseline,Growth-adjusted seasonal baseline,Baseline forecasting,Multiplies the 364-day seasonal forecast by the trailing 28-day year-over-year growth ratio.
+Original XGB,Gradient-boosted decision trees,Tree-based machine learning,"Uses XGBoost to predict raw passenger counts from calendar, holiday, and lag features."
+Adaptive XGB,Residual gradient-boosted decision trees,Tree-based machine learning,Uses XGBoost to estimate a multiplicative correction to the growth-adjusted seasonal baseline.
+Adaptive Ridge,Ridge regression,Regularized linear regression,Uses recency-weighted Ridge regression to estimate a log residual around the growth-adjusted baseline.
+Optimized ensemble,Validation-weighted ensemble,Ensemble learning,Validation-selected weighted average: 60% seasonal naïve baseline and 40% Ridge regression forecast.
+Equal-weight ensemble,Equal-weight ensemble,Ensemble learning,"Arithmetic mean of the seasonal baseline, Ridge regression, and residual gradient-boosted tree forecasts."
+growth_reg,Multiple linear regression (OLS),Linear regression,No-intercept OLS model for log year-over-year growth using recent growth and holiday-shift indicators.
+Kalshi midpoint,Market-implied probability benchmark,Market benchmark,"Uses the midpoint of the observed YES bid and ask. This is a benchmark, not a fitted model."

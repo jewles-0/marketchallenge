@@ -1,0 +1,33 @@
+{
+  "inputs": {
+    "daily": {
+      "path": "confidence_thresholds/daily_noon_quotes.csv",
+      "sha256": "3a54caf4a6775b045e974b0e236691238deae9f707af23ea813e34de1f60f491"
+    },
+    "weekly": {
+      "path": "kalshi_entry_prices.csv",
+      "sha256": "431eb3523296f0c55e99f34db717c534de136998cc55c0c697102f609de6d7b1"
+    },
+    "history": {
+      "path": "kalshi_history.csv",
+      "sha256": "ecf03b534b6a9c8716d319f56a3beced6a85eadd71da1490de79508ebca1ecf7"
+    }
+  },
+  "thresholds": [
+    0.9,
+    0.92,
+    0.94,
+    0.95,
+    0.96,
+    0.97,
+    0.98,
+    0.985,
+    0.99
+  ],
+  "primary_previously_proposed_threshold": 0.96,
+  "window_days": [
+    14,
+    15
+  ],
+  "python_note": "offline; historical quote ages do not verify order freshness"
+}

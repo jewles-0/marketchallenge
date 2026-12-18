@@ -1,0 +1,5 @@
+sample,qualifying_quote_observations,unique_qualifying_contracts,incorrect_qualifying_contracts,events_with_wrong_contract,selected_events,incorrect_selections,all_selected_quoted_buyable,minimum_selected_price,maximum_selected_price
+2025 weekly validation,320,152,1,1,46,0,True,0.98,0.99
+2026 weekly evaluation,574,256,3,2,43,0,True,0.97,0.99
+Combined weekly sample,894,408,4,3,89,0,True,0.97,0.99
+2026 daily exploratory,16,16,0,0,10,0,True,0.99,0.99

@@ -1,0 +1,5 @@
+repository_name,method,contracts,target_dates,Brier_score
+Kalshi midpoint,Market-implied probability benchmark,264,56,0.09972471590909092
+Optimized ensemble,Validation-weighted ensemble,264,56,0.11468909502227462
+growth_reg,Multiple linear regression (OLS),264,56,0.12059857972488688
+Adaptive baseline,Growth-adjusted seasonal baseline,264,56,0.12208123317729414

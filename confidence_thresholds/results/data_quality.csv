@@ -1,0 +1,8 @@
+period,quote_filter,rows,events,valid_two_sided,interior,eligible,eligible_events,missing_or_invalid,unknown_close,at_or_after_close,unknown_age,api_errors
+daily_2026_exploratory,interior_age60,954,63,898,287,239,60,56,0,0,56,0
+daily_2026_exploratory,interior_age120,954,63,898,287,287,60,56,0,0,56,0
+daily_2026_exploratory,buyable_age120,954,63,898,287,287,60,56,0,0,56,0
+weekly_2024_context,interior_age_unknown,3290,31,3086,1233,1233,31,204,0,0,3290,0
+weekly_2025_validation,interior_age_unknown,7371,51,6938,1264,1264,51,433,0,0,7371,0
+weekly_2026_evaluation,interior_age_unknown,7210,49,6939,2070,2070,49,271,0,0,7210,0
+weekly_all_descriptive,interior_age_unknown,17871,131,16963,4567,4567,131,908,0,0,17871,0

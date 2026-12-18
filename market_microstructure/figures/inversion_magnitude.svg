@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 412" role="img">
+<title>Which midpoint inversions survive trading costs?</title><desc>127 positive midpoint inversions, grouped by midpoint gap in cents</desc>
+<rect width="100%" height="100%" fill="#fbfaf7"/>
+<g font-family="system-ui,sans-serif" fill="#1d2935">
+<text x="34" y="42" font-size="25" font-weight="650">Which midpoint inversions survive trading costs?</text>
+<text x="34" y="69" font-size="14" >127 positive midpoint inversions, grouped by midpoint gap in cents</text>
+<text x="85" y="93" font-size="12" font-weight="600">Number of pair-times</text>
+<path d="M85,310.0 h697" stroke="#d9dedf"/>
+<text x="75" y="314.0" font-size="12" text-anchor="end">0</text>
+<path d="M85,259.0 h697" stroke="#d9dedf"/>
+<text x="75" y="263.0" font-size="12" text-anchor="end">12</text>
+<path d="M85,208.0 h697" stroke="#d9dedf"/>
+<text x="75" y="212.0" font-size="12" text-anchor="end">24</text>
+<path d="M85,157.0 h697" stroke="#d9dedf"/>
+<text x="75" y="161.0" font-size="12" text-anchor="end">36</text>
+<path d="M85,106.0 h697" stroke="#d9dedf"/>
+<text x="75" y="110.0" font-size="12" text-anchor="end">48</text>
+<text x="154.7" y="331" font-size="13" text-anchor="middle">0–1¢</text>
+<rect x="120.19999999999999" y="106.0" width="21" height="204.0" fill="#147a76"><title>48</title></rect>
+<rect x="144.2" y="310.0" width="21" height="0.0" fill="#c06135"><title>0</title></rect>
+<rect x="168.2" y="310.0" width="21" height="0.0" fill="#53478e"><title>0</title></rect>
+<text x="294.1" y="331" font-size="13" text-anchor="middle">>1–2¢</text>
+<rect x="259.6" y="131.5" width="21" height="178.5" fill="#147a76"><title>42</title></rect>
+<rect x="283.6" y="310.0" width="21" height="0.0" fill="#c06135"><title>0</title></rect>
+<rect x="307.6" y="310.0" width="21" height="0.0" fill="#53478e"><title>0</title></rect>
+<text x="433.5" y="331" font-size="13" text-anchor="middle">>2–5¢</text>
+<rect x="399.0" y="208.0" width="21" height="102.0" fill="#147a76"><title>24</title></rect>
+<rect x="423.0" y="310.0" width="21" height="0.0" fill="#c06135"><title>0</title></rect>
+<rect x="447.0" y="310.0" width="21" height="0.0" fill="#53478e"><title>0</title></rect>
+<text x="572.9000000000001" y="331" font-size="13" text-anchor="middle">>5–10¢</text>
+<rect x="538.4000000000001" y="297.25" width="21" height="12.75" fill="#147a76"><title>3</title></rect>
+<rect x="562.4000000000001" y="310.0" width="21" height="0.0" fill="#c06135"><title>0</title></rect>
+<rect x="586.4000000000001" y="310.0" width="21" height="0.0" fill="#53478e"><title>0</title></rect>
+<text x="712.3000000000001" y="331" font-size="13" text-anchor="middle">>10¢</text>
+<rect x="677.8000000000001" y="267.5" width="21" height="42.5" fill="#147a76"><title>10</title></rect>
+<rect x="701.8000000000001" y="310.0" width="21" height="0.0" fill="#c06135"><title>0</title></rect>
+<rect x="725.8000000000001" y="310.0" width="21" height="0.0" fill="#53478e"><title>0</title></rect>
+<rect x="85" y="372" width="13" height="13" fill="#147a76"/>
+<text x="105" y="383" font-size="13" >Midpoint inversion</text>
+<rect x="278" y="372" width="13" height="13" fill="#c06135"/>
+<text x="298" y="383" font-size="13" >Survives bid–ask</text>
+<rect x="471" y="372" width="13" height="13" fill="#53478e"/>
+<text x="491" y="383" font-size="13" >Survives assumed fees</text>
+</g></svg>
