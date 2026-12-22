@@ -34,12 +34,13 @@ import numpy as np
 import pandas as pd
 import statsmodels.formula.api as smf
 
-ROOT = Path(__file__).resolve().parents[1]
+# Files were uploaded to the repository root, so the script, its inputs and its outputs all live there.
+ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 from forecast_tsa import published_through  # noqa: E402
 from tsa_features import easter_sunday, last_weekday, nth_weekday, weekly_from_daily  # noqa: E402
 
-OUT = Path(__file__).resolve().parent / "outputs"
+OUT = ROOT
 MODELS = ["ref364", "prior4", "growth_median", "growth_reg"]
 LABELS = {"ref364": "364-day reference", "prior4": "Prior 4 same weekdays",
           "growth_median": "364-day x recent growth", "growth_reg": "Growth regression (Option A)"}
@@ -365,7 +366,7 @@ def main() -> int:
     long[long["split"].isin(["validation", "test", "live"])].to_csv(OUT / "person6_daily_predictions.csv", index=False)
 
     met = metrics(preds, MODELS)
-    kb = ROOT / "person6" / "kaitlyn_regression_predictions.csv"
+    kb = ROOT / "kaitlyn_regression_predictions.csv"
     if kb.exists():
         k = pd.read_csv(kb, parse_dates=["date"])[["date", "predicted_count"]].rename(
             columns={"predicted_count": "Kaitlyn OLS (levels)"})

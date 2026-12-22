@@ -2,6 +2,31 @@
 
 A small Python project for collecting TSA checkpoint daily passenger counts and producing a baseline weekly forecast for Kalshi TSA average-check-ins markets.
 
+## Project summary and where everything is
+
+**Finding.** No model we built beat the Kalshi market out of sample. On 264 matched test contracts, the Kalshi midpoint
+had a Brier score of 0.100, compared with 0.115 for our best model (validation-weighted ensemble) and 0.121 for the
+growth regression. The growth regression looked about 12% better than Kalshi on 2025 validation, but it was 29% worse
+on the untouched 2026 test. Kalshi's threshold prices showed no arbitrage after the bid-ask spread.
+
+**Strategy used (approved by the CA).** Trust the market. Bet only on contracts where the Kalshi midpoint is at least
+96% confident, round that probability to 100%, and use the minimum stake. In backtests, this rule picked 89 weekly
+events (46 in 2025 validation, 43 in 2026 test) and got all 89 right. Zero misses in 89 still allows a true miss rate
+of up to about 3%.
+
+| Area | Owner | Main files |
+|---|---|---|
+| Data scraping, Kalshi history, baseline, nowcast, market backtest | Juliana | `scrape_tsa.py`, `fetch_kalshi.py`, `DATA_SOURCES.md`, `forecast_tsa.py`, `backtest_tsa.py`, `market_backtest.py`, `data/tsa_daily_2026-12-11.csv` |
+| Cleaning, features, exploration | Kavya | `build_features.py`, `features.csv`, `FEATURES.md`, `explore_data.py`, `EDA.md`, `figures/` |
+| Multiple linear regression | Kaitlyn | `multiple_regression.ipynb`, `regression_*.csv`, `pred_regression.csv` |
+| XGBoost, Ridge, ensembles | Eva | `eva_models.py`, `EVA_MODELS.md`, `eva_*.csv`, `pred_*.csv`, `xgb_*_importance.csv` |
+| Evaluation, calibration, Brier vs Kalshi | Lynna | `lynna_evaluation.py`, `lynna_*.csv`, `lynna_final_evaluation.txt`, `candidate_inputs.csv` |
+| Growth regression, contract logistic regression, market rows | Vera | `person6_models.py`, `VERA_MODELS.md`, `brier_tables.txt`, `weekly_market_rows.csv`, `daily_market_rows.csv`, `live_*.csv` |
+| Market efficiency, confidence-threshold rule, report tables | Eva | `competition_strategy/`, `confidence_thresholds/`, `market_microstructure/`, `generate_model_and_comparison_figures.py`, `model_comparison_outputs/` |
+
+Run order to reproduce: `build_features.py`, then `eva_models.py`, then `person6_models.py`, then `lynna_evaluation.py`
+(the notebook can run any time after `features.csv` exists). `python -m pytest -q` runs the checks.
+
 ## Collection window
 
 - **2019:** preserve seasonal shape, but do not use raw 2019 levels.
@@ -536,7 +561,7 @@ On macOS, `run_update_cycle.py` refreshes TSA data and Kalshi market history (a 
 Install and start the scheduler:
 
 ```bash
-cd /Users/juliana/marketchallenge
+cd /path/to/marketchallenge
 chmod +x install_scheduler.sh uninstall_scheduler.sh run_update_cycle.py
 ./install_scheduler.sh
 ```
