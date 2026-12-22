@@ -1,0 +1,99 @@
+model,entry_day,Model_Brier,Kalshi_Brier,Observations,Improvement_Pct
+Combined,Fri,0.01828,0.01481,418,-23.40437
+Combined,Mon,0.01952,0.0263,305,25.76816
+Combined,Sat,0.0187,0.01414,456,-32.22195
+Combined,Sun,0.02097,0.0125,436,-67.74208
+Combined,Thu,0.01894,0.01654,414,-14.55362
+Combined,Tue,0.0213,0.01914,388,-11.3066
+Combined,Wed,0.02077,0.01851,425,-12.2353
+Eva Adaptive Baseline,Fri,0.01569,0.01481,418,-5.94765
+Eva Adaptive Baseline,Mon,0.01896,0.0263,305,27.88972
+Eva Adaptive Baseline,Sat,0.01393,0.01414,456,1.51364
+Eva Adaptive Baseline,Sun,0.01482,0.0125,436,-18.59948
+Eva Adaptive Baseline,Thu,0.01857,0.01654,414,-12.31883
+Eva Adaptive Baseline,Tue,0.01837,0.01914,388,4.00442
+Eva Adaptive Baseline,Wed,0.01748,0.01851,425,5.55949
+Eva Adaptive Ridge,Fri,0.02314,0.01481,418,-56.23558
+Eva Adaptive Ridge,Mon,0.01977,0.0263,305,24.84423
+Eva Adaptive Ridge,Sat,0.02117,0.01414,456,-49.70518
+Eva Adaptive Ridge,Sun,0.02561,0.0125,436,-104.91966
+Eva Adaptive Ridge,Thu,0.01988,0.01654,414,-20.20442
+Eva Adaptive Ridge,Tue,0.02157,0.01914,388,-12.70158
+Eva Adaptive Ridge,Wed,0.02546,0.01851,425,-37.57822
+Eva Adaptive XGBoost,Fri,0.01667,0.01481,418,-12.55747
+Eva Adaptive XGBoost,Mon,0.02184,0.0263,305,16.97012
+Eva Adaptive XGBoost,Sat,0.01708,0.01414,456,-20.76468
+Eva Adaptive XGBoost,Sun,0.0197,0.0125,436,-57.61802
+Eva Adaptive XGBoost,Thu,0.01795,0.01654,414,-8.52079
+Eva Adaptive XGBoost,Tue,0.01914,0.01914,388,-0.00986
+Eva Adaptive XGBoost,Wed,0.02175,0.01851,425,-17.52607
+Eva Equal Weight Ensemble,Fri,0.01781,0.01481,418,-20.21622
+Eva Equal Weight Ensemble,Mon,0.01827,0.0263,305,30.53464
+Eva Equal Weight Ensemble,Sat,0.0178,0.01414,456,-25.85095
+Eva Equal Weight Ensemble,Sun,0.02062,0.0125,436,-64.97252
+Eva Equal Weight Ensemble,Thu,0.01864,0.01654,414,-12.72816
+Eva Equal Weight Ensemble,Tue,0.02056,0.01914,388,-7.42216
+Eva Equal Weight Ensemble,Wed,0.02016,0.01851,425,-8.9302
+Eva Optimized Ensemble,Fri,0.0181,0.01481,418,-22.22181
+Eva Optimized Ensemble,Mon,0.0183,0.0263,305,30.40554
+Eva Optimized Ensemble,Sat,0.01783,0.01414,456,-26.0424
+Eva Optimized Ensemble,Sun,0.02011,0.0125,436,-60.88568
+Eva Optimized Ensemble,Thu,0.01877,0.01654,414,-13.51342
+Eva Optimized Ensemble,Tue,0.02175,0.01914,388,-13.6722
+Eva Optimized Ensemble,Wed,0.01947,0.01851,425,-5.18401
+Eva Original XGBoost,Fri,0.02511,0.01481,418,-69.49875
+Eva Original XGBoost,Mon,0.04131,0.0263,305,-57.07186
+Eva Original XGBoost,Sat,0.02333,0.01414,456,-64.92694
+Eva Original XGBoost,Sun,0.02597,0.0125,436,-107.74394
+Eva Original XGBoost,Thu,0.02911,0.01654,414,-76.03009
+Eva Original XGBoost,Tue,0.03882,0.01914,388,-102.86738
+Eva Original XGBoost,Wed,0.03269,0.01851,425,-76.59518
+Kaitlyn Regression,Fri,0.02196,0.01481,418,-48.24432
+Kaitlyn Regression,Mon,0.02163,0.0263,305,17.75567
+Kaitlyn Regression,Sat,0.02234,0.01414,456,-57.95609
+Kaitlyn Regression,Sun,0.02599,0.0125,436,-107.94537
+Kaitlyn Regression,Thu,0.02204,0.01654,414,-33.25826
+Kaitlyn Regression,Tue,0.02313,0.01914,388,-20.8381
+Kaitlyn Regression,Wed,0.02608,0.01851,425,-40.9029
+Original Baseline,Fri,0.01856,0.01481,418,-25.27747
+Original Baseline,Mon,0.02291,0.0263,305,12.89992
+Original Baseline,Sat,0.01819,0.01414,456,-28.64723
+Original Baseline,Sun,0.01901,0.0125,436,-52.04839
+Original Baseline,Thu,0.02029,0.01654,414,-22.71818
+Original Baseline,Tue,0.0249,0.01914,388,-30.10554
+Original Baseline,Wed,0.02059,0.01851,425,-11.23395
+Three Model Ensemble,Fri,0.01556,0.01481,418,-5.03673
+Three Model Ensemble,Mon,0.01774,0.0263,305,32.53948
+Three Model Ensemble,Sat,0.01581,0.01414,456,-11.8163
+Three Model Ensemble,Sun,0.01831,0.0125,436,-46.47184
+Three Model Ensemble,Thu,0.01707,0.01654,414,-3.20325
+Three Model Ensemble,Tue,0.01862,0.01914,388,2.7104
+Three Model Ensemble,Wed,0.01916,0.01851,425,-3.52408
+Vera Growth Median,Fri,0.01569,0.01481,418,-5.94765
+Vera Growth Median,Mon,0.01896,0.0263,305,27.88972
+Vera Growth Median,Sat,0.01393,0.01414,456,1.51364
+Vera Growth Median,Sun,0.01482,0.0125,436,-18.59948
+Vera Growth Median,Thu,0.01857,0.01654,414,-12.31883
+Vera Growth Median,Tue,0.01837,0.01914,388,4.00442
+Vera Growth Median,Wed,0.01748,0.01851,425,5.55949
+Vera Growth Regression,Fri,0.01286,0.01481,418,13.19534
+Vera Growth Regression,Mon,0.01826,0.0263,305,30.58659
+Vera Growth Regression,Sat,0.01123,0.01414,456,20.59693
+Vera Growth Regression,Sun,0.01343,0.0125,436,-7.43763
+Vera Growth Regression,Thu,0.01544,0.01654,414,6.64129
+Vera Growth Regression,Tue,0.01761,0.01914,388,7.971
+Vera Growth Regression,Wed,0.01738,0.01851,425,6.08653
+Vera Prior4,Fri,0.04013,0.01481,418,-170.93321
+Vera Prior4,Mon,0.05878,0.0263,305,-123.51056
+Vera Prior4,Sat,0.04094,0.01414,456,-189.50736
+Vera Prior4,Sun,0.04248,0.0125,436,-239.89352
+Vera Prior4,Thu,0.04604,0.01654,414,-178.37601
+Vera Prior4,Tue,0.05635,0.01914,388,-194.42706
+Vera Prior4,Wed,0.05275,0.01851,425,-184.99227
+Vera Reference,Fri,0.01856,0.01481,418,-25.27747
+Vera Reference,Mon,0.02291,0.0263,305,12.89992
+Vera Reference,Sat,0.01819,0.01414,456,-28.64723
+Vera Reference,Sun,0.01901,0.0125,436,-52.04839
+Vera Reference,Thu,0.02029,0.01654,414,-22.71818
+Vera Reference,Tue,0.0249,0.01914,388,-30.10554
+Vera Reference,Wed,0.02059,0.01851,425,-11.23395

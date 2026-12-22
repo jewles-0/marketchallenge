@@ -1,0 +1,15 @@
+,MAE,RMSE,Bias
+Eva Optimized Ensemble,77068.54,113181.88,4754.94
+Eva Equal Weight Ensemble,78163.37,113932.78,-1843.85
+Vera Growth Regression,79193.4,114048.99,-3719.39
+Three Model Ensemble,81077.11,112820.4,-23184.17
+Vera Reference,81593.08,125334.49,12675.81
+Original Baseline,81593.08,125334.49,12675.81
+Eva Adaptive XGBoost,82016.29,121398.58,-11080.99
+Combined,83347.89,115290.68,-21038.16
+Eva Adaptive Ridge,83817.24,119063.98,-7126.36
+Eva Adaptive Baseline,83969.55,126074.72,-5008.08
+Vera Growth Median,83969.55,126074.72,-5008.08
+Kaitlyn Regression,101759.56,131595.6,-54752.14
+Eva Original XGBoost,125017.88,158086.01,-64288.94
+Vera Prior4,160562.6,216195.6,636.11

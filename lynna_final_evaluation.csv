@@ -1,0 +1,3 @@
+Target,Model,Model_Brier,Kalshi_Brier,Observations,Improvement_Pct
+Weekly,Vera Growth Regression,0.02803,0.02168,4493,-29.25403
+Daily,Eva Optimized Ensemble,0.08945,0.07525,350,-18.86699

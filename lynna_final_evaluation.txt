@@ -1,0 +1,348 @@
+﻿Baseline Model Evaluation
+MAE: 41070.23
+RMSE: 57555.94
+Bias: -3774.73
+
+Model Accuracy by Days Known
+                 MAE      RMSE      Bias
+days_known                              
+0           54004.96  73245.14   3817.12
+1           48571.69  69255.38 -13442.75
+2           44854.00  68617.00  -3711.57
+3           39940.80  55298.82  11175.55
+4           22727.69  30077.74   6093.10
+
+Brier Score Comparison
+           model_brier  market_brier
+entry_day                           
+Mon             0.0407        0.0526
+Tue             0.0347        0.0405
+Wed             0.0291        0.0328
+Thu             0.0254        0.0331
+Fri             0.0161        0.0229
+Sat             0.0161        0.0186
+Sun             0.0160        0.0240
+
+Liquid Market Comparison
+           Model_Brier  Market_Brier  Contracts
+entry_day                                      
+Mon             0.0408        0.0308        489
+Tue             0.0366        0.0245        609
+Wed             0.0336        0.0237        669
+Thu             0.0307        0.0224        630
+Fri             0.0207        0.0176        653
+Sat             0.0201        0.0159        689
+Sun             0.0204        0.0152        670
+
+80% Prediction Interval Coverage
+days_known
+0    0.725490
+1    0.823529
+2    0.862745
+3    0.843137
+4    0.901961
+Name: covered, dtype: float64
+
+Probability Function Test
+YES: 0.8
+NO: 0.19999999999999996
+
+Daily Baseline Evaluation
+MAE: 81593.08
+RMSE: 125334.49
+Bias: 12675.81
+
+Baseline Function Test
+{'MAE': np.float64(81593.07692307692), 'RMSE': np.float64(125334.49173393291), 'Bias': np.float64(12675.807692307691)}
+
+Baseline vs Regression
+                  MAE       RMSE      Bias
+Baseline     81593.08  125334.49  12675.81
+Regression  101759.56  131595.60 -54752.14
+Matched dates: 364
+
+Updated Model Comparison
+                  MAE       RMSE      Bias
+Baseline     81593.08  125334.49  12675.81
+Regression  101759.56  131595.60 -54752.14
+Combined     83347.89  115290.68 -21038.16
+
+Blended Probability Comparison
+           model_brier  market_brier  blended_brier
+entry_day                                          
+Fri             0.0207        0.0176         0.0174
+Mon             0.0408        0.0308         0.0315
+Sat             0.0201        0.0159         0.0159
+Sun             0.0204        0.0152         0.0155
+Thu             0.0307        0.0224         0.0223
+Tue             0.0366        0.0245         0.0257
+Wed             0.0336        0.0237         0.0242
+
+Full Model Comparison
+                              MAE       RMSE      Bias
+Vera Growth Regression   79193.40  114048.99  -3719.39
+Original Baseline        81593.08  125334.49  12675.81
+Vera Reference           81593.08  125334.49  12675.81
+Combined                 83347.89  115290.68 -21038.16
+Vera Growth Median       83969.55  126074.72  -5008.08
+Kaitlyn Regression      101759.56  131595.60 -54752.14
+Vera Prior4             160562.60  216195.60    636.11
+Matched dates: 364
+
+Vera Weekly Brier Comparison
+     ref364_brier  prior4_brier  growth_median_brier  growth_reg_brier  market_prob_brier
+Mon        0.0238        0.0594               0.0196            0.0185             0.0263
+Tue        0.0248        0.0575               0.0189            0.0186             0.0191
+Wed        0.0201        0.0527               0.0181            0.0178             0.0185
+Thu        0.0201        0.0466               0.0185            0.0157             0.0165
+Fri        0.0193        0.0407               0.0157            0.0131             0.0148
+Sat        0.0187        0.0415               0.0139            0.0115             0.0141
+Sun        0.0194        0.0431               0.0149            0.0137             0.0125
+
+Matching Weekly Contracts
+entry_day
+Fri    418
+Mon    305
+Sat    456
+Sun    436
+Thu    414
+Tue    388
+Wed    425
+dtype: int64
+Total: 2842
+
+Market Data Consistency Check
+Outcome mismatches: 0
+Price mismatches: 0
+Threshold mismatches: 0
+
+Matched Weekly Model Comparison
+           Original_Model  Vera_Model  Kalshi  Contracts
+entry_day                                               
+Mon                0.0268      0.0185  0.0263        305
+Tue                0.0231      0.0186  0.0191        388
+Wed                0.0231      0.0178  0.0185        425
+Thu                0.0231      0.0157  0.0165        414
+Fri                0.0157      0.0131  0.0148        418
+Sat                0.0163      0.0115  0.0141        456
+Sun                0.0161      0.0137  0.0125        436
+
+Forecast Consistency Check
+Date mismatches: 0
+Days known mismatches: 0
+
+Overall Weekly Brier Scores
+Original Model            0.02024
+Vera Growth Regression    0.01534
+Kalshi                    0.01698
+dtype: float64
+Brier Improvement: 9.64 %
+
+Validation Sample Details
+Unique contracts: 503
+Unique weeks: 31
+First week: 2025-05-25
+Last week: 2025-12-28
+
+XGBoost Validation Results
+{'MAE': np.float64(125017.8804945055), 'RMSE': np.float64(158086.00598302053), 'Bias': np.float64(-64288.945879120874)}
+Validation observations: 364
+
+Eva Model Coverage
+model
+adaptive_baseline    364
+ensemble             364
+ensemble_equal       364
+ridge_adaptive       364
+seasonal_baseline    364
+xgb_adaptive         364
+xgb_original         364
+Name: date, dtype: int64
+
+Matched Model Observations
+364
+
+Complete Daily Validation Comparison
+                                 MAE       RMSE      Bias
+Eva Optimized Ensemble      77068.54  113181.88   4754.94
+Eva Equal Weight Ensemble   78163.37  113932.78  -1843.85
+Vera Growth Regression      79193.40  114048.99  -3719.39
+Original Baseline           81593.08  125334.49  12675.81
+Vera Reference              81593.08  125334.49  12675.81
+Eva Adaptive XGBoost        82016.29  121398.58 -11080.99
+Combined                    83347.89  115290.68 -21038.16
+Eva Adaptive Ridge          83817.24  119063.98  -7126.36
+Eva Adaptive Baseline       83969.55  126074.72  -5008.08
+Vera Growth Median          83969.55  126074.72  -5008.08
+Kaitlyn Regression         101759.56  131595.60 -54752.14
+Eva Original XGBoost       125017.88  158086.01 -64288.94
+Vera Prior4                160562.60  216195.60    636.11
+
+Three Model Ensemble Results
+{'MAE': np.float64(81077.11184466045), 'RMSE': np.float64(112820.39681297907), 'Bias': np.float64(-23184.17193005692)}
+
+Weekly Model Comparison
+                    model  days_known       MAE      RMSE      Bias  Observations
+                 Combined           0  43461.89  58642.82 -21038.16            52
+                 Combined           1  38973.27  52161.28 -21007.77            52
+                 Combined           2  36381.14  49677.96 -12375.42            52
+                 Combined           3  30771.12  41747.69  -3617.74            52
+                 Combined           4  24945.53  31781.68  -5315.75           156
+    Eva Adaptive Baseline           0  39741.15  56468.50  -5008.08            52
+    Eva Adaptive Baseline           1  35925.58  49675.40  -8135.16            52
+    Eva Adaptive Baseline           2  35155.17  48496.88   -607.01            52
+    Eva Adaptive Baseline           3  32925.51  44470.23   6154.32            52
+    Eva Adaptive Baseline           4  24135.16  31234.55   1960.44           156
+       Eva Adaptive Ridge           0  47952.19  65567.07  -7126.36            52
+       Eva Adaptive Ridge           1  44079.72  58447.00  -5837.57            52
+       Eva Adaptive Ridge           2  41450.32  55817.09  -4064.43            52
+       Eva Adaptive Ridge           3  35938.66  47443.75   -884.25            52
+       Eva Adaptive Ridge           4  29690.08  38091.71  -3188.46           156
+     Eva Adaptive XGBoost           0  42253.62  59990.96 -11080.99            52
+     Eva Adaptive XGBoost           1  40074.59  54339.93 -13194.20            52
+     Eva Adaptive XGBoost           2  36901.76  52034.10  -6551.91            52
+     Eva Adaptive XGBoost           3  32006.74  44720.98   -360.55            52
+     Eva Adaptive XGBoost           4  24283.61  32885.57  -2231.86           156
+Eva Equal Weight Ensemble           0  39036.11  54290.35  -1843.85            52
+Eva Equal Weight Ensemble           1  35322.63  48508.13  -4118.79            52
+Eva Equal Weight Ensemble           2  35396.01  48102.15    434.01            52
+Eva Equal Weight Ensemble           3  31761.45  42222.82   5049.16            52
+Eva Equal Weight Ensemble           4  24732.56  31152.59   1322.33           156
+   Eva Optimized Ensemble           0  38732.44  52672.34   4754.94            52
+   Eva Optimized Ensemble           1  34363.45  46260.76   1670.22            52
+   Eva Optimized Ensemble           2  35037.34  46927.67   5525.26            52
+   Eva Optimized Ensemble           3  32015.59  42174.50   9481.67            52
+   Eva Optimized Ensemble           4  24818.39  30880.97   4357.00           156
+     Eva Original XGBoost           0  86008.34 103586.04 -64288.94            52
+     Eva Original XGBoost           1  76808.36  93830.99 -59494.19            52
+     Eva Original XGBoost           2  60854.67  78240.64 -43127.94            52
+     Eva Original XGBoost           3  47335.50  61239.07 -27997.67            52
+     Eva Original XGBoost           4  38824.04  48744.54 -24697.96           156
+       Kaitlyn Regression           0  67782.19  82592.15 -54752.14            52
+       Kaitlyn Regression           1  58763.33  73073.03 -48690.95            52
+       Kaitlyn Regression           2  49178.29  64772.58 -36669.21            52
+       Kaitlyn Regression           3  38809.34  50752.40 -23627.77            52
+       Kaitlyn Regression           4  31700.24  41178.02 -20018.81           156
+        Original Baseline           0  41800.04  56678.30  12675.81            52
+        Original Baseline           1  34976.10  47713.90   6675.41            52
+        Original Baseline           2  35672.99  49653.49  11918.38            52
+        Original Baseline           3  34657.03  47545.81  16392.29            52
+        Original Baseline           4  25281.14  33320.25   9387.31           156
+     Three Model Ensemble           0  42720.92  59603.97 -23184.17            52
+     Three Model Ensemble           1  38720.08  53910.42 -22922.27            52
+     Three Model Ensemble           2  35776.77  50416.89 -14252.38            52
+     Three Model Ensemble           3  30186.74  41335.27  -5316.11            52
+     Three Model Ensemble           4  23931.99  30814.38  -6347.06           156
+       Vera Growth Median           0  39741.15  56468.50  -5008.08            52
+       Vera Growth Median           1  35925.58  49675.40  -8135.16            52
+       Vera Growth Median           2  35155.17  48496.88   -607.01            52
+       Vera Growth Median           3  32925.51  44470.23   6154.32            52
+       Vera Growth Median           4  24135.16  31234.55   1960.44           156
+   Vera Growth Regression           0  38073.49  54715.99  -3719.39            52
+   Vera Growth Regression           1  34648.85  48333.89  -6881.65            52
+   Vera Growth Regression           2  34099.17  47246.16    463.98            52
+   Vera Growth Regression           3  30648.10  41622.45   8040.00            52
+   Vera Growth Regression           4  22063.28  29041.42   3209.50           156
+              Vera Prior4           0 123017.91 156478.51    636.11            52
+              Vera Prior4           1 110085.22 138913.08    234.65            52
+              Vera Prior4           2  93804.36 120379.90  -1598.60            52
+              Vera Prior4           3  77721.03  99916.22  -1996.28            52
+              Vera Prior4           4  66149.33  81093.25    -96.09           156
+           Vera Reference           0  41800.04  56678.30  12675.81            52
+           Vera Reference           1  34976.10  47713.90   6675.41            52
+           Vera Reference           2  35672.99  49653.49  11918.38            52
+           Vera Reference           3  34657.03  47545.81  16392.29            52
+           Vera Reference           4  25281.14  33320.25   9387.31           156
+
+Historical Error Samples: 2240
+
+80% Prediction Interval Coverage
+model
+Combined                     0.8438
+Eva Adaptive Baseline        0.8000
+Eva Adaptive Ridge           0.7250
+Eva Adaptive XGBoost         0.7625
+Eva Equal Weight Ensemble    0.7875
+Eva Optimized Ensemble       0.8250
+Eva Original XGBoost         0.6562
+Kaitlyn Regression           0.7625
+Original Baseline            0.8125
+Three Model Ensemble         0.8188
+Vera Growth Median           0.8000
+Vera Growth Regression       0.8188
+Vera Prior4                  0.7875
+Vera Reference               0.8125
+Name: covered, dtype: float64
+
+Historical Contracts: 2842
+
+Matched Contract Forecasts:
+39788
+
+Historical Probability Observations:
+39788
+
+Complete Brier Score Comparison
+                           Model_Brier  ...  Improvement_Pct
+model                                   ...                 
+Vera Growth Regression         0.01497  ...         11.85249
+Eva Adaptive Baseline          0.01668  ...          1.74957
+Vera Growth Median             0.01668  ...          1.74957
+Three Model Ensemble           0.01743  ...         -2.67696
+Eva Adaptive XGBoost           0.01904  ...        -12.14135
+Eva Equal Weight Ensemble      0.01914  ...        -12.71587
+Eva Optimized Ensemble         0.01919  ...        -13.02118
+Combined                       0.01977  ...        -16.47742
+Vera Reference                 0.02046  ...        -20.49498
+Original Baseline              0.02046  ...        -20.49498
+Eva Adaptive Ridge             0.02250  ...        -32.52828
+Kaitlyn Regression             0.02339  ...        -37.77226
+Eva Original XGBoost           0.03028  ...        -78.36032
+Vera Prior4                    0.04759  ...       -180.28457
+
+[14 rows x 4 columns]
+
+Vera Growth Regression by Entry Day
+                 model entry_day  Model_Brier  Kalshi_Brier  Observations  Improvement_Pct
+Vera Growth Regression       Fri      0.01286       0.01481           418         13.19534
+Vera Growth Regression       Mon      0.01826       0.02630           305         30.58659
+Vera Growth Regression       Sat      0.01123       0.01414           456         20.59693
+Vera Growth Regression       Sun      0.01343       0.01250           436         -7.43763
+Vera Growth Regression       Thu      0.01544       0.01654           414          6.64129
+Vera Growth Regression       Tue      0.01761       0.01914           388          7.97100
+Vera Growth Regression       Wed      0.01738       0.01851           425          6.08653
+
+Selected Weekly Model: Vera Growth Regression
+
+Independent Weekly Test Results
+                 MAE      RMSE      Bias  Observations
+days_known                                            
+0           41074.82  54943.83  -3589.33            49
+1           35283.99  47286.02  -1559.17            49
+2           34055.10  48510.76  -6471.85            49
+3           31060.04  45078.71 -10866.66            49
+4           24179.64  37665.78 -11161.62            49
+
+Weekly Test Brier Scores
+model_brier     0.02803
+market_brier    0.02168
+dtype: float64
+Improvement (%): -29.25
+Observations: 4493
+
+Selected Daily Model: Eva Optimized Ensemble
+     Split      MAE      RMSE      Bias  Observations
+validation 77068.54 113181.88   4754.94           364
+      test 81749.21 130246.66 -14607.86           343
+
+Daily Test Brier Scores
+model_brier     0.08945
+market_brier    0.07525
+dtype: float64
+Improvement (%): -18.87
+Observations: 350
+
+Final Evaluation Summary
+Target                  Model  Model_Brier  Kalshi_Brier  Observations  Improvement_Pct
+Weekly Vera Growth Regression      0.02803       0.02168          4493        -29.25403
+ Daily Eva Optimized Ensemble      0.08945       0.07525           350        -18.86699
