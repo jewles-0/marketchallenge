@@ -1,0 +1,4 @@
+repository_name,method,test_dates,MAE,RMSE
+Optimized ensemble,Validation-weighted ensemble,343,81749.20519240884,130246.66293661227
+Adaptive baseline,Growth-adjusted seasonal baseline,343,81196.70239839936,136036.6335545838
+Seasonal baseline,Seasonal naïve baseline,343,90474.7667638484,138887.25589598846

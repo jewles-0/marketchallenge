@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 412" role="img">
+<title>Pricing inconsistencies by weekday</title><desc>Adjacent strikes with two interior quotes at noon Eastern · 2025–2026</desc>
+<rect width="100%" height="100%" fill="#fbfaf7"/>
+<g font-family="system-ui,sans-serif" fill="#1d2935">
+<text x="34" y="42" font-size="25" font-weight="650">Pricing inconsistencies by weekday</text>
+<text x="34" y="69" font-size="14" >Adjacent strikes with two interior quotes at noon Eastern · 2025–2026</text>
+<text x="85" y="93" font-size="12" font-weight="600">Share of pair-times, averaged across weeks</text>
+<path d="M85,310.0 h697" stroke="#d9dedf"/>
+<text x="75" y="314.0" font-size="12" text-anchor="end">0%</text>
+<path d="M85,259.0 h697" stroke="#d9dedf"/>
+<text x="75" y="263.0" font-size="12" text-anchor="end">1.0625%</text>
+<path d="M85,208.0 h697" stroke="#d9dedf"/>
+<text x="75" y="212.0" font-size="12" text-anchor="end">2.125%</text>
+<path d="M85,157.0 h697" stroke="#d9dedf"/>
+<text x="75" y="161.0" font-size="12" text-anchor="end">3.1875%</text>
+<path d="M85,106.0 h697" stroke="#d9dedf"/>
+<text x="75" y="110.0" font-size="12" text-anchor="end">4.25%</text>
+<text x="134.78571428571428" y="331" font-size="13" text-anchor="middle">Mon</text>
+<text x="134.78571428571428" y="350" font-size="11" text-anchor="middle" fill="#4a5963">93 weeks</text>
+<rect x="100.28571428571428" y="188.68046996779645" width="21" height="121.31953003220355" fill="#147a76"><title>2.52749</title></rect>
+<rect x="124.28571428571428" y="310.0" width="21" height="0.0" fill="#c06135"><title>0</title></rect>
+<rect x="148.28571428571428" y="310.0" width="21" height="0.0" fill="#53478e"><title>0</title></rect>
+<text x="234.35714285714286" y="331" font-size="13" text-anchor="middle">Tue</text>
+<text x="234.35714285714286" y="350" font-size="11" text-anchor="middle" fill="#4a5963">98 weeks</text>
+<rect x="199.85714285714286" y="190.91083996561977" width="21" height="119.08916003438023" fill="#147a76"><title>2.48102</title></rect>
+<rect x="223.85714285714286" y="310.0" width="21" height="0.0" fill="#c06135"><title>0</title></rect>
+<rect x="247.8571428571429" y="310.0" width="21" height="0.0" fill="#53478e"><title>0</title></rect>
+<text x="333.92857142857144" y="331" font-size="13" text-anchor="middle">Wed</text>
+<text x="333.92857142857144" y="350" font-size="11" text-anchor="middle" fill="#4a5963">97 weeks</text>
+<rect x="299.42857142857144" y="112.71435861490443" width="21" height="197.28564138509557" fill="#147a76"><title>4.11012</title></rect>
+<rect x="323.42857142857144" y="310.0" width="21" height="0.0" fill="#c06135"><title>0</title></rect>
+<rect x="347.42857142857144" y="310.0" width="21" height="0.0" fill="#53478e"><title>0</title></rect>
+<text x="433.5" y="331" font-size="13" text-anchor="middle">Thu</text>
+<text x="433.5" y="350" font-size="11" text-anchor="middle" fill="#4a5963">98 weeks</text>
+<rect x="399.0" y="208.6758419651577" width="21" height="101.3241580348423" fill="#147a76"><title>2.11092</title></rect>
+<rect x="423.0" y="310.0" width="21" height="0.0" fill="#c06135"><title>0</title></rect>
+<rect x="447.0" y="310.0" width="21" height="0.0" fill="#53478e"><title>0</title></rect>
+<text x="533.0714285714286" y="331" font-size="13" text-anchor="middle">Fri</text>
+<text x="533.0714285714286" y="350" font-size="11" text-anchor="middle" fill="#4a5963">95 weeks</text>
+<rect x="498.57142857142856" y="240.19607843137254" width="21" height="69.80392156862746" fill="#147a76"><title>1.45425</title></rect>
+<rect x="522.5714285714286" y="310.0" width="21" height="0.0" fill="#c06135"><title>0</title></rect>
+<rect x="546.5714285714286" y="310.0" width="21" height="0.0" fill="#53478e"><title>0</title></rect>
+<text x="632.6428571428571" y="331" font-size="13" text-anchor="middle">Sat</text>
+<text x="632.6428571428571" y="350" font-size="11" text-anchor="middle" fill="#4a5963">96 weeks</text>
+<rect x="598.1428571428571" y="228.33333333333334" width="21" height="81.66666666666666" fill="#147a76"><title>1.70139</title></rect>
+<rect x="622.1428571428571" y="310.0" width="21" height="0.0" fill="#c06135"><title>0</title></rect>
+<rect x="646.1428571428571" y="310.0" width="21" height="0.0" fill="#53478e"><title>0</title></rect>
+<text x="732.2142857142857" y="331" font-size="13" text-anchor="middle">Sun</text>
+<text x="732.2142857142857" y="350" font-size="11" text-anchor="middle" fill="#4a5963">91 weeks</text>
+<rect x="697.7142857142857" y="169.7802197802198" width="21" height="140.2197802197802" fill="#147a76"><title>2.92125</title></rect>
+<rect x="721.7142857142857" y="310.0" width="21" height="0.0" fill="#c06135"><title>0</title></rect>
+<rect x="745.7142857142857" y="310.0" width="21" height="0.0" fill="#53478e"><title>0</title></rect>
+<rect x="85" y="372" width="13" height="13" fill="#147a76"/>
+<text x="105" y="383" font-size="13" >Midpoint inversion</text>
+<rect x="278" y="372" width="13" height="13" fill="#c06135"/>
+<text x="298" y="383" font-size="13" >Survives bid–ask</text>
+<rect x="471" y="372" width="13" height="13" fill="#53478e"/>
+<text x="491" y="383" font-size="13" >Survives assumed fees</text>
+</g></svg>
