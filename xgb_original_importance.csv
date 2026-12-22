@@ -1,0 +1,10 @@
+feature,gain_importance
+lag_364,0.52910733
+lag_7,0.18247485
+prior_4_same_weekday_mean,0.094199546
+is_thanksgiving,0.084635586
+is_christmas,0.03767245
+month,0.032583136
+day_of_week,0.027299158
+is_easter,0.012028031
+is_new_year,0.0
