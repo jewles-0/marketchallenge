@@ -14,6 +14,9 @@ on the untouched 2026 test. Kalshi's threshold prices showed no arbitrage after 
 events (46 in 2025 validation, 43 in 2026 test) and got all 89 right. Zero misses in 89 still allows a true miss rate
 of up to about 3%.
 
+**Final bets (all 5 won).** Logged in `bet_log.csv`, with settled values from Kalshi. Mean Brier score 0.0012:
+three bets at 100% scored 0, and two at 94.5% scored 0.0030 each. $4.95 was staked in total, for $0.05 profit before fees.
+
 | Area | Owner | Main files |
 |---|---|---|
 | Data scraping, Kalshi history, baseline, nowcast, market backtest | Juliana | `scrape_tsa.py`, `fetch_kalshi.py`, `DATA_SOURCES.md`, `forecast_tsa.py`, `backtest_tsa.py`, `market_backtest.py`, `data/tsa_daily_2026-12-11.csv` |
@@ -22,6 +25,7 @@ of up to about 3%.
 | XGBoost, Ridge, ensembles | Eva | `eva_models.py`, `EVA_MODELS.md`, `eva_*.csv`, `pred_*.csv`, `xgb_*_importance.csv` |
 | Evaluation, calibration, Brier vs Kalshi | Lynna | `lynna_evaluation.py`, `lynna_*.csv`, `lynna_final_evaluation.txt`, `candidate_inputs.csv` |
 | Growth regression, contract logistic regression, market rows | Vera | `person6_models.py`, `VERA_MODELS.md`, `brier_tables.txt`, `weekly_market_rows.csv`, `daily_market_rows.csv`, `live_*.csv` |
+| Bets placed and results | Team | `bet_log.csv` |
 | Market efficiency, confidence-threshold rule, report tables | Eva | `competition_strategy/`, `confidence_thresholds/`, `market_microstructure/`, `generate_model_and_comparison_figures.py`, `model_comparison_outputs/` |
 
 Run order to reproduce: `build_features.py`, then `eva_models.py`, then `person6_models.py`, then `lynna_evaluation.py`
