@@ -1,0 +1,44 @@
+Training contracts (2025): 2842
+
+                           Logit Regression Results                           
+==============================================================================
+Dep. Variable:                outcome   No. Observations:                 2842
+Model:                          Logit   Df Residuals:                     2839
+Method:                           MLE   Df Model:                            2
+Date:                Sun, 13 Dec 2026   Pseudo R-squ.:                  0.8682
+Time:                        04:30:35   Log-Likelihood:                -128.28
+converged:                       True   LL-Null:                       -972.99
+Covariance Type:            nonrobust   LLR p-value:                     0.000
+================================================================================
+                   coef    std err          z      P>|z|      [0.025      0.975]
+--------------------------------------------------------------------------------
+Intercept        0.2039      0.161      1.269      0.204      -0.111       0.519
+z                3.7302      0.665      5.606      0.000       2.426       5.034
+z:days_known    -0.1734      0.213     -0.812      0.417      -0.592       0.245
+================================================================================
+
+Possibly complete quasi-separation: A fraction 0.77 of observations can be
+perfectly predicted. This might indicate that there is complete
+quasi-separation. In this case some parameters will not be identified.
+
+                           Logit Regression Results                           
+==============================================================================
+Dep. Variable:                outcome   No. Observations:                 2842
+Model:                          Logit   Df Residuals:                     2838
+Method:                           MLE   Df Model:                            3
+Date:                Sun, 13 Dec 2026   Pseudo R-squ.:                  0.8797
+Time:                        04:30:35   Log-Likelihood:                -117.10
+converged:                       True   LL-Null:                       -972.99
+Covariance Type:            nonrobust   LLR p-value:                     0.000
+================================================================================
+                   coef    std err          z      P>|z|      [0.025      0.975]
+--------------------------------------------------------------------------------
+Intercept        0.0228      0.173      0.132      0.895      -0.316       0.361
+z                2.4971      0.687      3.633      0.000       1.150       3.844
+z:days_known    -0.1318      0.208     -0.635      0.526      -0.539       0.275
+mkt_logit        0.6543      0.143      4.590      0.000       0.375       0.934
+================================================================================
+
+Possibly complete quasi-separation: A fraction 0.75 of observations can be
+perfectly predicted. This might indicate that there is complete
+quasi-separation. In this case some parameters will not be identified.
